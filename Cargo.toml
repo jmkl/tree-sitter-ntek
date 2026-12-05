@@ -1,0 +1,27 @@
+[package]
+authors = [ "jmkl <flipnism@gmail.com>" ]
+autoexamples = false
+categories = [ "parser-implementations", "parsing", "text-editors" ]
+description = "ntek amak ang"
+edition = "2024"
+keywords = [ "incremental", "parsing", "tree-sitter", "ntek" ]
+license = "MIT"
+name = "tree-sitter-ntek"
+readme = "README.md"
+repository = "https://github.com/jmkl/tree-sitter-ntek"
+version = "0.0.1"
+
+build = "bindings/rust/build.rs"
+include = [ "bindings/rust/*", "grammar.js", "queries/*", "src/*", "tree-sitter.json", "/LICENSE" ]
+
+[lib]
+path = "bindings/rust/lib.rs"
+
+[dependencies]
+tree-sitter-language = "0.1"
+
+[build-dependencies]
+cc = "1.2"
+
+[dev-dependencies]
+tree-sitter = "0.27.2"

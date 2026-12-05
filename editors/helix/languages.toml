@@ -1,0 +1,16 @@
+# Append to %AppData%\helix\languages.toml  (Linux/macOS: ~/.config/helix/languages.toml)
+
+[[language]]
+name = "ntek"
+scope = "source.ntek"
+file-types = ["ntek"]
+roots = []
+comment-tokens = ["//"]
+block-comment-tokens = { start = "/*", end = "*/" }
+indent = { tab-width = 4, unit = "    " }
+auto-pairs = { "(" = ")", "{" = "}", "[" = "]", '"' = '"' }
+
+[[grammar]]
+name = "ntek"
+# Folder that contains grammar.js and src/parser.c
+source = { path = "C:/path/to/tree-sitter-ntek" }

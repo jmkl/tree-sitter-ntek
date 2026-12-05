@@ -1,0 +1,254 @@
+================================================================================
+const declaration
+================================================================================
+
+const APP_NAME: str = "PhotoCraft";
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (const_declaration
+    name: (identifier)
+    type: (primitive_type)
+    value: (string
+      (string_content))))
+
+================================================================================
+json declaration
+================================================================================
+
+json Person = {
+    name: str,
+    age: int
+};
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (json_declaration
+    name: (identifier)
+    body: (json_type
+      (json_field
+        name: (identifier)
+        type: (primitive_type))
+      (json_field
+        name: (identifier)
+        type: (primitive_type)))))
+
+================================================================================
+function with default parameter
+================================================================================
+
+fn greet(person: Person, prefix: str = "Hello") {
+    print("%, %", prefix, person.name);
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_declaration
+    name: (identifier)
+    parameters: (parameter_list
+      (parameter
+        name: (identifier)
+        type: (type_identifier))
+      (parameter
+        name: (identifier)
+        type: (primitive_type)
+        default: (string
+          (string_content))))
+    body: (block
+      (expression_statement
+        (call_expression
+          function: (identifier)
+          arguments: (argument_list
+            (string
+              (string_content))
+            (identifier)
+            (member_expression
+              object: (identifier)
+              property: (identifier))))))))
+
+================================================================================
+function with return type
+================================================================================
+
+fn is_adult(age: int): bool {
+    return age >= 18;
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_declaration
+    name: (identifier)
+    parameters: (parameter_list
+      (parameter
+        name: (identifier)
+        type: (primitive_type)))
+    return_type: (primitive_type)
+    body: (block
+      (return_statement
+        (binary_expression
+          left: (identifier)
+          right: (integer))))))
+
+================================================================================
+let with generic type and literals
+================================================================================
+
+fn main() {
+    let people: vec<Person> = [
+        person,
+        { name: "Jane", age: 25 }
+    ];
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_declaration
+    name: (identifier)
+    parameters: (parameter_list)
+    body: (block
+      (let_declaration
+        name: (identifier)
+        type: (generic_type
+          name: (type_identifier)
+          (type_identifier))
+        value: (array_literal
+          (identifier)
+          (object_literal
+            (object_field
+              key: (identifier)
+              value: (string
+                (string_content)))
+            (object_field
+              key: (identifier)
+              value: (integer))))))))
+
+================================================================================
+for loop with inclusive range
+================================================================================
+
+for i in 0..=10000 {
+    print("Index: %", i);
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (for_statement
+    variable: (identifier)
+    iterable: (range_expression
+      start: (integer)
+      end: (integer))
+    body: (block
+      (expression_statement
+        (call_expression
+          function: (identifier)
+          arguments: (argument_list
+            (string
+              (string_content))
+            (identifier)))))))
+
+================================================================================
+while with compound assignment
+================================================================================
+
+while count < 5 {
+    count += 1;
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (while_statement
+    condition: (binary_expression
+      left: (identifier)
+      right: (integer))
+    body: (block
+      (expression_statement
+        (assignment_expression
+          left: (identifier)
+          right: (integer))))))
+
+================================================================================
+if else
+================================================================================
+
+if is_adult(person.age) {
+    print("Adult");
+} else {
+    print("Minor");
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (if_statement
+    condition: (call_expression
+      function: (identifier)
+      arguments: (argument_list
+        (member_expression
+          object: (identifier)
+          property: (identifier))))
+    consequence: (block
+      (expression_statement
+        (call_expression
+          function: (identifier)
+          arguments: (argument_list
+            (string
+              (string_content))))))
+    alternative: (else_clause
+      (block
+        (expression_statement
+          (call_expression
+            function: (identifier)
+            arguments: (argument_list
+              (string
+                (string_content)))))))))
+
+================================================================================
+ternary across lines
+================================================================================
+
+let status: str = person.age >= 18
+    ? "adult"
+    : "minor";
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (let_declaration
+    name: (identifier)
+    type: (primitive_type)
+    value: (ternary_expression
+      condition: (binary_expression
+        left: (member_expression
+          object: (identifier)
+          property: (identifier))
+        right: (integer))
+      consequence: (string
+        (string_content))
+      alternative: (string
+        (string_content)))))
+
+================================================================================
+comments
+================================================================================
+
+// line comment
+/* block
+   comment */
+main();
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (comment)
+  (comment)
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (argument_list))))
