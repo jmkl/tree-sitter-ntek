@@ -1,6 +1,6 @@
 # tree-sitter-ntek
 
-Tree-sitter grammar and highlight queries for [ntek](../ntek), the embedded
+Tree-sitter grammar and highlight queries for [ntek](https://github.com/jmkl/ntek-language), the embedded
 scripting language for JSON. See `SYMBOLS.md` for the full vocabulary.
 
 > **Status: not yet generated.** The grammar was written without running the
