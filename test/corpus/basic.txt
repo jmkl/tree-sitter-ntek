@@ -630,3 +630,35 @@ let y: int = load("8080")?;
         (arguments
           (string
             (string_content)))))))
+
+===============
+try expression
+===============
+
+let q: result<int, str> = try risky(1);
+let r: int = (try risky(2))?;
+
+---
+
+(source_file
+  (variable_declaration
+    (identifier)
+    (generic_type
+      (type_identifier)
+      (type_identifier)
+      (type_identifier))
+    (try_expression
+      (call_expression
+        (identifier)
+        (arguments
+          (integer)))))
+  (variable_declaration
+    (identifier)
+    (type_identifier)
+    (question_expression
+      (parenthesized_expression
+        (try_expression
+          (call_expression
+            (identifier)
+            (arguments
+              (integer))))))))

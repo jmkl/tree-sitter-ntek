@@ -6,7 +6,7 @@
 (block_comment) @comment
 
 ; ---- keywords ---------------------------------------------------------------
-["let" "const" "enum" "match" "import"] @keyword
+["let" "const" "enum" "match" "import" "try"] @keyword
 "fn" @keyword.function
 "return" @keyword.return
 ["if" "else"] @keyword.conditional

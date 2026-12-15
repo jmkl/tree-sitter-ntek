@@ -33,6 +33,7 @@ module.exports = grammar({
     [$.match_statement, $.match_expression],
     [$.unary_expression, $.ternary_expression, $.question_expression],
     [$.binary_expression, $.ternary_expression, $.question_expression],
+    [$.try_expression, $.ternary_expression, $.question_expression],
   ],
 
   rules: {
@@ -241,6 +242,7 @@ module.exports = grammar({
       $.question_expression,
       $.lambda_expression,
       $.decode_expression,
+      $.try_expression,
     ),
 
     parenthesized_expression: $ => seq('(', $._expression, ')'),
@@ -328,6 +330,20 @@ module.exports = grammar({
       field('operand', $._expression),
       '?',
     )),
+
+    // `try expr` — converts a raised error into err(str)
+    try_expression: $ => prec(PREC.unary, seq(
+      'try',
+      field('argument', $._expression),
+    )),
+
+    // `ok(expr)` / `err(expr)` / `some(expr)` constructors
+    construct_expression: $ => seq(
+      field('kind', choice('ok', 'err', 'some')),
+      '(',
+      field('argument', $._expression),
+      ')',
+    ),
 
     // |x: int, y| x + y   |x| { ... }   || 42
     lambda_expression: $ => choice(
