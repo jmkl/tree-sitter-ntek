@@ -58,6 +58,16 @@ let zed_config = {
             rev: $grammar_rev
         }
     }
+
+    lib: { kind: "Rust", version: "0.7.0" }
+
+    language_servers: {
+        ntek-lsp: {
+            name: "ntek-lsp"
+            languages: ["ntek"]
+            language_ids: { ntek: "ntek" }
+        }
+    }
 }
 let ntek_config_zed = {
     name: "ntek"
@@ -101,6 +111,9 @@ mkdir $helix
 mkdir $zed
 $helix_config | to toml | save -f ($helix | path join "languages.toml")
 $zed_config | to toml | save -f ($zed | path join "extension.toml")
+# Native stub registering the ntek-lsp language server (see zed-extension/).
+cp ("zed-extension" | path join "Cargo.toml") ($zed | path join "Cargo.toml")
+cp -r "zed-extension/src" $zed
 
 # Zed clones the grammar into generate/zed/grammars/<name> and refuses to
 # reuse a checkout whose origin is not `repository` ("already exists, but
