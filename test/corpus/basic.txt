@@ -134,7 +134,8 @@ if let none = maybe(0) { }
   (if_statement
     (pattern
       (identifier)
-      (identifier))
+      (pattern
+        (identifier)))
     (call_expression
       (identifier)
       (arguments
@@ -386,7 +387,33 @@ match c {
 
 ---
 
-(source_file)
+(source_file
+  (match_statement
+    (identifier)
+    (match_arm
+      (pattern
+        (identifier))
+      (call_expression
+        (identifier)
+        (arguments
+          (string
+            (string_content)))))
+    (match_arm
+      (pattern
+        (scoped_identifier
+          (identifier)
+          (identifier)))
+      (block
+        (expression_statement
+          (call_expression
+            (identifier)
+            (arguments
+              (string
+                (string_content)))))))
+    (match_arm
+      (pattern
+        (identifier))
+      (block))))
 
 ================
 match expression
@@ -396,7 +423,27 @@ let n = match x { 0 => "zero", 1 | 2 => "small", other => "big" };
 
 ---
 
-(source_file)
+(source_file
+  (variable_declaration
+    (identifier)
+    (match_expression
+      (identifier)
+      (match_arm
+        (pattern
+          (integer))
+        (string
+          (string_content)))
+      (match_arm
+        (pattern
+          (integer)
+          (integer))
+        (string
+          (string_content)))
+      (match_arm
+        (pattern
+          (identifier))
+        (string
+          (string_content))))))
 
 ======
 import

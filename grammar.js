@@ -167,9 +167,6 @@ module.exports = grammar({
 
     else_clause: $ => seq('else', choice($.if_statement, $.block)),
 
-    // `x`, `none`, or `some(x)` / `ok(x)` / `err(x)`
-    pattern: $ => seq($.identifier, optional(seq('(', $.identifier, ')'))),
-
     while_statement: $ => seq(
       'while',
       field('condition', $._expression),
