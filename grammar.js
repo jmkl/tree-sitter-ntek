@@ -31,6 +31,8 @@ module.exports = grammar({
   conflicts: $ => [
     [$.block, $.object_literal],
     [$.match_statement, $.match_expression],
+    [$.unary_expression, $.ternary_expression, $.question_expression],
+    [$.binary_expression, $.ternary_expression, $.question_expression],
   ],
 
   rules: {
@@ -46,6 +48,8 @@ module.exports = grammar({
       $.import_statement,
       $.match_statement,
       $.return_statement,
+      $.break_statement,
+      $.continue_statement,
       $.if_statement,
       $.while_statement,
       $.for_statement,
@@ -155,6 +159,10 @@ module.exports = grammar({
 
     return_statement: $ => seq('return', optional($._expression), ';'),
 
+    break_statement: $ => seq('break', ';'),
+
+    continue_statement: $ => seq('continue', ';'),
+
     if_statement: $ => seq(
       'if',
       choice(
@@ -191,10 +199,20 @@ module.exports = grammar({
     // ---- types --------------------------------------------------------------
 
     // `json` is the only type that is also a keyword (aliased so queries can target it).
-    _type: $ => choice(alias('json', $.primitive_type), $.generic_type, $._type_identifier),
+    _type: $ => choice(alias('json', $.primitive_type), $.function_type, $.generic_type, $._type_identifier),
 
     // vec<T>, option<T>, result<T, E>
     generic_type: $ => seq($._type_identifier, '<', commaSep1($._type), '>'),
+
+    // fn(params) -> ret
+    function_type: $ => seq(
+      'fn',
+      '(',
+      optional(commaSep1($._type)),
+      ')',
+      '->',
+      field('return_type', $._type),
+    ),
 
     // int, float, bool, str, void, schema names, ... (highlighted via queries)
     _type_identifier: $ => alias($.identifier, $.type_identifier),
@@ -220,6 +238,8 @@ module.exports = grammar({
       $.call_expression,
       $.member_expression,
       $.index_expression,
+      $.question_expression,
+      $.lambda_expression,
       $.decode_expression,
     ),
 
@@ -302,6 +322,28 @@ module.exports = grammar({
       field('index', $._expression),
       ']',
     )),
+
+    // expr? — unwrap a result/option or propagate (Rust-style `?`)
+    question_expression: $ => prec.left(PREC.postfix, seq(
+      field('operand', $._expression),
+      '?',
+    )),
+
+    // |x: int, y| x + y   |x| { ... }   || 42
+    lambda_expression: $ => choice(
+      seq('||', field('body', choice($.block, $._expression))),
+      seq(
+        '|',
+        optional(commaSep1($.lambda_parameter)),
+        '|',
+        field('body', choice($.block, $._expression)),
+      ),
+    ),
+
+    lambda_parameter: $ => seq(
+      field('name', $.identifier),
+      optional(seq(':', field('type', $._type))),
+    ),
 
     // decode<T>(json)   deserialize<T>(text)
     decode_expression: $ => seq(

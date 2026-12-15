@@ -525,3 +525,108 @@ let payload = `{"id": ${data}, "again": ${ {a: 7}.a }}`;
               (integer)))
           (identifier)))
       (string_content))))
+
+===============
+break and continue
+===============
+
+while true { if done { break; } continue; }
+
+---
+
+(source_file
+  (while_statement
+    (boolean)
+    (block
+      (if_statement
+        (identifier)
+        (block
+          (break_statement)))
+      (continue_statement))))
+
+==============
+lambdas
+==============
+
+let f = |x: int, y| x + y;
+let g: fn(int) -> int = |x| { return x; };
+let h = || 42;
+
+---
+
+(source_file
+  (variable_declaration
+    (identifier)
+    (lambda_expression
+      (lambda_parameter
+        (identifier)
+        (type_identifier))
+      (lambda_parameter
+        (identifier))
+      (binary_expression
+        (identifier)
+        (identifier))))
+  (variable_declaration
+    (identifier)
+    (function_type
+      (type_identifier)
+      (type_identifier))
+    (lambda_expression
+      (lambda_parameter
+        (identifier))
+      (block
+        (return_statement
+          (identifier)))))
+  (variable_declaration
+    (identifier)
+    (lambda_expression
+      (integer))))
+
+==============
+question mark and ternary
+==============
+
+fn load(s: str): result<json, str> { let v: json = json_parse(s)?; return v; }
+let x: int = true ? 1 : 2;
+let y: int = load("8080")?;
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameter_list
+      (parameter
+        (identifier)
+        (type_identifier)))
+    (generic_type
+      (type_identifier)
+      (primitive_type)
+      (type_identifier))
+    (block
+      (variable_declaration
+        (identifier)
+        (primitive_type)
+        (question_expression
+          (call_expression
+            (identifier)
+            (arguments
+              (identifier)))))
+      (return_statement
+        (identifier))))
+  (variable_declaration
+    (identifier)
+    (type_identifier)
+    (ternary_expression
+      (boolean)
+      (integer)
+      (integer)))
+  (variable_declaration
+    (identifier)
+    (type_identifier)
+    (question_expression
+      (call_expression
+        (identifier)
+        (arguments
+          (string
+            (string_content)))))))
