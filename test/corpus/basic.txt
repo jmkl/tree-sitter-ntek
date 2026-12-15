@@ -1,0 +1,439 @@
+=============
+let and const
+=============
+
+let x: int = 1;
+const NAME: str = "ntek";
+
+---
+
+(source_file
+  (variable_declaration
+    (identifier)
+    (type_identifier)
+    (integer))
+  (variable_declaration
+    (identifier)
+    (type_identifier)
+    (string
+      (string_content))))
+
+===========
+json schema
+===========
+
+json User = { name: str, age: int, nick: option<str> };
+
+---
+
+(source_file
+  (object_declaration
+    (identifier)
+    (field_declaration
+      (identifier)
+      (type_identifier))
+    (field_declaration
+      (identifier)
+      (type_identifier))
+    (field_declaration
+      (identifier)
+      (generic_type
+        (type_identifier)
+        (type_identifier)))))
+
+======================
+function with defaults
+======================
+
+fn greet(name: str, prefix: str = "Hello"): str {
+  return prefix + name;
+}
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameter_list
+      (parameter
+        (identifier)
+        (type_identifier))
+      (parameter
+        (identifier)
+        (type_identifier)
+        (string
+          (string_content))))
+    (type_identifier)
+    (block
+      (return_statement
+        (binary_expression
+          (identifier)
+          (identifier))))))
+
+============
+control flow
+============
+
+if x > 1 { print("a"); } else if x == 1 { print("b"); } else { print("c"); }
+while n < 3 { n += 1; }
+
+---
+
+(source_file
+  (if_statement
+    (binary_expression
+      (identifier)
+      (integer))
+    (block
+      (expression_statement
+        (call_expression
+          (identifier)
+          (arguments
+            (string
+              (string_content))))))
+    (else_clause
+      (if_statement
+        (binary_expression
+          (identifier)
+          (integer))
+        (block
+          (expression_statement
+            (call_expression
+              (identifier)
+              (arguments
+                (string
+                  (string_content))))))
+        (else_clause
+          (block
+            (expression_statement
+              (call_expression
+                (identifier)
+                (arguments
+                  (string
+                    (string_content))))))))))
+  (while_statement
+    (binary_expression
+      (identifier)
+      (integer))
+    (block
+      (expression_statement
+        (assignment_expression
+          (identifier)
+          (integer))))))
+
+===============
+if let patterns
+===============
+
+if let some(v) = maybe(1) { print("%", v); }
+if let none = maybe(0) { }
+
+---
+
+(source_file
+  (if_statement
+    (pattern
+      (identifier)
+      (identifier))
+    (call_expression
+      (identifier)
+      (arguments
+        (integer)))
+    (block
+      (expression_statement
+        (call_expression
+          (identifier)
+          (arguments
+            (string
+              (string_content))
+            (identifier))))))
+  (if_statement
+    (pattern
+      (identifier))
+    (call_expression
+      (identifier)
+      (arguments
+        (integer)))
+    (block)))
+
+======
+loops
+======
+
+for i in 0..10 { }
+for i in 0..=n { }
+for x in xs { }
+for i, x in xs { }
+for k, v in obj { }
+
+---
+
+(source_file
+  (for_statement
+    (identifier)
+    (integer)
+    (integer)
+    (block))
+  (for_statement
+    (identifier)
+    (integer)
+    (identifier)
+    (block))
+  (for_statement
+    (identifier)
+    (identifier)
+    (block))
+  (for_statement
+    (identifier)
+    (identifier)
+    (identifier)
+    (block))
+  (for_statement
+    (identifier)
+    (identifier)
+    (identifier)
+    (block)))
+
+========
+literals
+========
+
+let a: json = { "k": [1, 2.5, true, null], b: { c: 'x' } };
+let raw: str = `raw text`;
+
+---
+
+(source_file
+  (variable_declaration
+    (identifier)
+    (primitive_type)
+    (object_literal
+      (pair
+        (string
+          (string_content))
+        (array_literal
+          (integer)
+          (float)
+          (boolean)
+          (identifier)))
+      (pair
+        (identifier)
+        (object_literal
+          (pair
+            (identifier)
+            (string
+              (string_content)))))))
+  (variable_declaration
+    (identifier)
+    (type_identifier)
+    (raw_string)))
+
+===========
+expressions
+===========
+
+let r: int = -a * (b + 2) % 3;
+let t: str = ok ? "y" : "n";
+d.list[0].name = 1;
+
+---
+
+(source_file
+  (variable_declaration
+    (identifier)
+    (type_identifier)
+    (binary_expression
+      (binary_expression
+        (unary_expression
+          (identifier))
+        (parenthesized_expression
+          (binary_expression
+            (identifier)
+            (integer))))
+      (integer)))
+  (variable_declaration
+    (identifier)
+    (type_identifier)
+    (ternary_expression
+      (identifier)
+      (string
+        (string_content))
+      (string
+        (string_content))))
+  (expression_statement
+    (assignment_expression
+      (member_expression
+        (index_expression
+          (member_expression
+            (identifier)
+            (identifier))
+          (integer))
+        (identifier))
+      (integer))))
+
+=======================
+decode and deserialize
+=======================
+
+let u: result<User, str> = deserialize<User>(text);
+let v: result<vec<Item>, str> = decode<vec<Item>>(d.items);
+
+---
+
+(source_file
+  (variable_declaration
+    (identifier)
+    (generic_type
+      (type_identifier)
+      (type_identifier)
+      (type_identifier))
+    (decode_expression
+      (type_identifier)
+      (identifier)))
+  (variable_declaration
+    (identifier)
+    (generic_type
+      (type_identifier)
+      (generic_type
+        (type_identifier)
+        (type_identifier))
+      (type_identifier))
+    (decode_expression
+      (generic_type
+        (type_identifier)
+        (type_identifier))
+      (member_expression
+        (identifier)
+        (identifier)))))
+
+========
+comments
+========
+
+// line
+/* block
+   comment */
+let x: int = 1; // trailing
+
+---
+
+(source_file
+  (line_comment)
+  (block_comment)
+  (variable_declaration
+    (identifier)
+    (type_identifier)
+    (integer))
+  (line_comment))
+
+============
+method calls
+============
+
+d.keys();
+xs.push(1);
+print(serialize_pretty(d));
+
+---
+
+(source_file
+  (expression_statement
+    (call_expression
+      (member_expression
+        (identifier)
+        (identifier))
+      (arguments)))
+  (expression_statement
+    (call_expression
+      (member_expression
+        (identifier)
+        (identifier))
+      (arguments
+        (integer))))
+  (expression_statement
+    (call_expression
+      (identifier)
+      (arguments
+        (call_expression
+          (identifier)
+          (arguments
+            (identifier)))))))
+
+================
+enum declaration
+================
+
+enum Color { Red, Green, Blue }
+
+---
+
+(source_file
+  (enum_declaration
+    (identifier)
+    (identifier)
+    (identifier)
+    (identifier)))
+
+===============
+match statement
+===============
+
+match c {
+  Red => print("red"),
+  Color::Green => { print("green"); }
+  _ => {}
+}
+
+---
+
+(source_file)
+
+================
+match expression
+================
+
+let n = match x { 0 => "zero", 1 | 2 => "small", other => "big" };
+
+---
+
+(source_file)
+
+======
+import
+======
+
+import another;
+import utils::strings;
+
+---
+
+(source_file
+  (import_statement
+    (identifier))
+  (import_statement
+    (identifier)
+    (identifier)))
+
+==============
+format strings
+==============
+
+print("{} and {name}", 1);
+let s = format(`{{"id": {id}}}`);
+
+---
+
+(source_file
+  (expression_statement
+    (call_expression
+      (identifier)
+      (arguments
+        (string
+          (string_content))
+        (integer))))
+  (variable_declaration
+    (identifier)
+    (call_expression
+      (identifier)
+      (arguments
+        (raw_string)))))

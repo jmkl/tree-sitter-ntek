@@ -1,9 +1,6 @@
 /**
- * Tree-sitter grammar for the .ntek language.
- *
- * Covers the canonical example from spec §19:
- *   const / json type declarations / fn / let / for-in ranges / while /
- *   if-else / ternary / compound assignment / vec<T> / object + array literals.
+ * @file Tree-sitter grammar for ntek, an embedded scripting language for JSON.
+ * @license MIT
  */
 
 /// <reference types="tree-sitter-cli/dsl" />
@@ -12,339 +9,342 @@
 const PREC = {
   assign: 1,
   ternary: 2,
-  range: 3,
-  or: 4,
-  and: 5,
-  equality: 6,
-  relational: 7,
-  additive: 8,
-  multiplicative: 9,
-  unary: 10,
-  call: 11,
-  member: 12,
+  or: 3,
+  and: 4,
+  equality: 5,
+  compare: 6,
+  add: 7,
+  mul: 8,
+  unary: 9,
+  postfix: 10,
 };
 
 module.exports = grammar({
   name: 'ntek',
 
-  word: ($) => $.identifier,
+  // Words that look like identifiers (`let`, `fn`, `true`, ...) become keywords.
+  word: $ => $.identifier,
 
-  extras: ($) => [/\s/, $.comment],
+  extras: $ => [/\s/, $.line_comment, $.block_comment],
 
-  supertypes: ($) => [$._expression, $._statement],
-
-  inline: ($) => [$._item],
+  // `{ }` at the start of a statement is a block; elsewhere it is an object literal.
+  conflicts: $ => [
+    [$.block, $.object_literal],
+    [$.match_statement, $.match_expression],
+  ],
 
   rules: {
-    // ───────────────────────── Program ─────────────────────────
-    source_file: ($) => repeat($._item),
+    source_file: $ => repeat($._statement),
 
-    _item: ($) =>
-      choice($.json_declaration, $.function_declaration, $._statement),
+    // ---- statements ---------------------------------------------------------
 
-    // ───────────────────────── Declarations ─────────────────────────
-    // const APP_NAME: str = "PhotoCraft";
-    const_declaration: ($) =>
-      seq(
-        'const',
-        field('name', $.identifier),
-        optional(seq(':', field('type', $._type))),
-        '=',
-        field('value', $._expression),
-        ';',
-      ),
+    _statement: $ => choice(
+      $.variable_declaration,
+      $.function_declaration,
+      $.object_declaration,
+      $.enum_declaration,
+      $.import_statement,
+      $.match_statement,
+      $.return_statement,
+      $.if_statement,
+      $.while_statement,
+      $.for_statement,
+      $.block,
+      $.expression_statement,
+    ),
 
-    // json Person = { name: str, age: int };
-    json_declaration: ($) =>
-      seq(
-        'json',
-        field('name', $.identifier),
-        '=',
-        field('body', $.json_type),
-        optional(';'),
-      ),
+    variable_declaration: $ => seq(
+      choice('let', 'const'),
+      field('name', $.identifier),
+      optional(seq(':', field('type', $._type))),
+      '=',
+      field('value', $._expression),
+      ';',
+    ),
 
-    json_type: ($) =>
-      seq('{', optional(seq(commaSep1($.json_field), optional(','))), '}'),
+    function_declaration: $ => seq(
+      'fn',
+      field('name', $.identifier),
+      field('parameters', $.parameter_list),
+      optional(seq(':', field('return_type', $._type))),
+      field('body', $.block),
+    ),
 
-    json_field: ($) =>
-      seq(field('name', $.identifier), ':', field('type', $._type)),
+    parameter_list: $ => seq('(', optional(commaSep1($.parameter)), ')'),
 
-    // fn greet(person: Person, prefix: str = "Hello") { ... }
-    function_declaration: ($) =>
-      seq(
-        'fn',
-        field('name', $.identifier),
-        field('parameters', $.parameter_list),
-        optional(seq(':', field('return_type', $._type))),
-        field('body', $.block),
-      ),
+    parameter: $ => seq(
+      field('name', $.identifier),
+      ':',
+      field('type', $._type),
+      optional(seq('=', field('default', $._expression))),
+    ),
 
-    parameter_list: ($) =>
-      seq('(', optional(seq(commaSep1($.parameter), optional(','))), ')'),
+    // json Name = { field: type, ... };
+    object_declaration: $ => seq(
+      'json',
+      field('name', $.identifier),
+      '=',
+      '{',
+      optional(seq(commaSep1($.field_declaration), optional(','))),
+      '}',
+      ';',
+    ),
 
-    parameter: ($) =>
-      seq(
-        field('name', $.identifier),
-        ':',
-        field('type', $._type),
-        optional(seq('=', field('default', $._expression))),
-      ),
+    field_declaration: $ => seq(
+      field('name', $.identifier),
+      ':',
+      field('type', $._type),
+    ),
 
-    // ───────────────────────── Types ─────────────────────────
-    _type: ($) =>
+    // enum Color { Red, Green, Blue }
+    enum_declaration: $ => seq(
+      'enum',
+      field('name', $.identifier),
+      '{',
+      optional(seq(commaSep1($.identifier), optional(','))),
+      '}',
+    ),
+
+    // import a;   import a::b::c;
+    import_statement: $ => seq('import', $.identifier, repeat(seq('::', $.identifier)), ';'),
+
+    // match value { pattern => body, ... }   (a statement: no trailing `;`)
+    match_statement: $ => seq(
+      'match',
+      field('value', $._expression),
+      '{',
+      repeat($.match_arm),
+      '}',
+    ),
+
+    match_expression: $ => seq(
+      'match',
+      field('value', $._expression),
+      '{',
+      repeat($.match_arm),
+      '}',
+    ),
+
+    match_arm: $ => seq(
+      field('pattern', $.pattern),
+      '=>',
+      field('body', choice($.block, $._expression)),
+      optional(','),
+    ),
+
+    // A | B     _     name     Enum::Variant     some(p)     7     "s"     true
+    pattern: $ => seq($._pattern_alternative, repeat(seq('|', $._pattern_alternative))),
+
+    _pattern_alternative: $ => choice(
+      $.identifier,
+      $.scoped_identifier,
+      $.integer,
+      seq('-', $.integer),
+      $.string,
+      $.boolean,
+      seq($.identifier, '(', $.pattern, ')'),
+      seq('(', $.pattern, ')'),
+    ),
+
+    // Color::Red
+    scoped_identifier: $ => seq(
+      field('path', $.identifier),
+      '::',
+      field('name', $.identifier),
+    ),
+
+    return_statement: $ => seq('return', optional($._expression), ';'),
+
+    if_statement: $ => seq(
+      'if',
       choice(
-        $.primitive_type,
-        $.generic_type,
-        alias($.identifier, $.type_identifier),
-      ),
-
-    primitive_type: (_) => choice('int', 'float', 'str', 'bool', 'void'),
-
-    // vec<Person>
-    generic_type: ($) =>
-      seq(
-        field('name', alias($.identifier, $.type_identifier)),
-        '<',
-        commaSep1($._type),
-        '>',
-      ),
-
-    // ───────────────────────── Statements ─────────────────────────
-    _statement: ($) =>
-      choice(
-        $.const_declaration,
-        $.let_declaration,
-        $.if_statement,
-        $.for_statement,
-        $.while_statement,
-        $.return_statement,
-        $.break_statement,
-        $.continue_statement,
-        $.expression_statement,
-      ),
-
-    block: ($) => seq('{', repeat($._statement), '}'),
-
-    let_declaration: ($) =>
-      seq(
-        'let',
-        field('name', $.identifier),
-        optional(seq(':', field('type', $._type))),
-        optional(seq('=', field('value', $._expression))),
-        ';',
-      ),
-
-    expression_statement: ($) => seq($._expression, ';'),
-
-    if_statement: ($) =>
-      seq(
-        'if',
+        seq('let', field('pattern', $.pattern), '=', field('value', $._expression)),
         field('condition', $._expression),
-        field('consequence', $.block),
-        optional(field('alternative', $.else_clause)),
       ),
+      field('consequence', $.block),
+      optional(field('alternative', $.else_clause)),
+    ),
 
-    else_clause: ($) => seq('else', choice($.if_statement, $.block)),
+    else_clause: $ => seq('else', choice($.if_statement, $.block)),
 
-    for_statement: ($) =>
-      seq(
-        'for',
-        field('variable', $.identifier),
-        'in',
-        field('iterable', $._expression),
-        field('body', $.block),
-      ),
+    // `x`, `none`, or `some(x)` / `ok(x)` / `err(x)`
+    pattern: $ => seq($.identifier, optional(seq('(', $.identifier, ')'))),
 
-    while_statement: ($) =>
-      seq(
-        'while',
-        field('condition', $._expression),
-        field('body', $.block),
-      ),
+    while_statement: $ => seq(
+      'while',
+      field('condition', $._expression),
+      field('body', $.block),
+    ),
 
-    return_statement: ($) => seq('return', optional($._expression), ';'),
+    // for i in a..b { }    for x in items { }    for i, x in vec { }    for k, v in obj { }
+    for_statement: $ => seq(
+      'for',
+      field('variable', $.identifier),
+      optional(seq(',', field('value', $.identifier))),
+      'in',
+      field('iterable', $._expression),
+      optional(seq(field('range_operator', choice('..', '..=')), field('end', $._expression))),
+      field('body', $.block),
+    ),
 
-    break_statement: (_) => seq('break', ';'),
+    block: $ => prec.dynamic(1, seq('{', repeat($._statement), '}')),
 
-    continue_statement: (_) => seq('continue', ';'),
+    expression_statement: $ => seq($._expression, ';'),
 
-    // ───────────────────────── Expressions ─────────────────────────
-    _expression: ($) =>
-      choice(
-        $.assignment_expression,
-        $.ternary_expression,
-        $.range_expression,
-        $.binary_expression,
-        $.unary_expression,
-        $.call_expression,
-        $.member_expression,
-        $.index_expression,
-        $.parenthesized_expression,
-        $.object_literal,
-        $.array_literal,
-        $.string,
-        $.float,
-        $.integer,
-        $.boolean,
-        $.identifier,
-      ),
+    // ---- types --------------------------------------------------------------
 
-    // count += 1   |   x = 5   |   a.b = 3   |   v[0] = 1
-    assignment_expression: ($) =>
-      prec.right(
-        PREC.assign,
-        seq(
-          field('left', choice($.identifier, $.member_expression, $.index_expression)),
-          field('operator', choice('=', '+=', '-=', '*=', '/=', '%=')),
+    // `json` is the only type that is also a keyword (aliased so queries can target it).
+    _type: $ => choice(alias('json', $.primitive_type), $.generic_type, $._type_identifier),
+
+    // vec<T>, option<T>, result<T, E>
+    generic_type: $ => seq($._type_identifier, '<', commaSep1($._type), '>'),
+
+    // int, float, bool, str, void, schema names, ... (highlighted via queries)
+    _type_identifier: $ => alias($.identifier, $.type_identifier),
+
+    // ---- expressions --------------------------------------------------------
+
+    _expression: $ => choice(
+      $.identifier,
+      $.integer,
+      $.float,
+      $.boolean,
+      $.string,
+      $.raw_string,
+      $.scoped_identifier,
+      $.match_expression,
+      $.array_literal,
+      $.object_literal,
+      $.parenthesized_expression,
+      $.unary_expression,
+      $.binary_expression,
+      $.assignment_expression,
+      $.ternary_expression,
+      $.call_expression,
+      $.member_expression,
+      $.index_expression,
+      $.decode_expression,
+    ),
+
+    parenthesized_expression: $ => seq('(', $._expression, ')'),
+
+    array_literal: $ => seq('[', optional(commaSep1($._expression)), ']'),
+
+    object_literal: $ => seq(
+      '{',
+      optional(seq(commaSep1($.pair), optional(','))),
+      '}',
+    ),
+
+    // keys are identifiers or JSON-style strings
+    pair: $ => seq(
+      field('key', choice($.identifier, $.string)),
+      ':',
+      field('value', $._expression),
+    ),
+
+    unary_expression: $ => prec(PREC.unary, seq(
+      field('operator', choice('!', '-')),
+      field('argument', $._expression),
+    )),
+
+    binary_expression: $ => choice(
+      ...[
+        [PREC.or, '||'],
+        [PREC.and, '&&'],
+        [PREC.equality, '=='],
+        [PREC.equality, '!='],
+        [PREC.compare, '<'],
+        [PREC.compare, '>'],
+        [PREC.compare, '<='],
+        [PREC.compare, '>='],
+        [PREC.add, '+'],
+        [PREC.add, '-'],
+        [PREC.mul, '*'],
+        [PREC.mul, '/'],
+        [PREC.mul, '%'],
+      ].map(([precedence, operator]) =>
+        prec.left(precedence, seq(
+          field('left', $._expression),
+          field('operator', operator),
           field('right', $._expression),
-        ),
+        )),
       ),
+    ),
 
-    // cond ? a : b
-    ternary_expression: ($) =>
-      prec.right(
-        PREC.ternary,
-        seq(
-          field('condition', $._expression),
-          '?',
-          field('consequence', $._expression),
-          ':',
-          field('alternative', $._expression),
-        ),
-      ),
+    assignment_expression: $ => prec.right(PREC.assign, seq(
+      field('left', choice($.identifier, $.member_expression, $.index_expression)),
+      field('operator', choice('=', '+=', '-=', '*=', '/=')),
+      field('right', $._expression),
+    )),
 
-    // 0..10   |   0..=10000
-    range_expression: ($) =>
-      prec.left(
-        PREC.range,
-        seq(
-          field('start', $._expression),
-          field('operator', choice('..=', '..')),
-          field('end', $._expression),
-        ),
-      ),
+    ternary_expression: $ => prec.right(PREC.ternary, seq(
+      field('condition', $._expression),
+      '?',
+      field('consequence', $._expression),
+      ':',
+      field('alternative', $._expression),
+    )),
 
-    binary_expression: ($) => {
-      /** @type {Array<[number, string[]]>} */
-      const table = [
-        [PREC.or, ['||']],
-        [PREC.and, ['&&']],
-        [PREC.equality, ['==', '!=']],
-        [PREC.relational, ['<', '<=', '>', '>=']],
-        [PREC.additive, ['+', '-']],
-        [PREC.multiplicative, ['*', '/', '%']],
-      ];
+    call_expression: $ => prec.left(PREC.postfix, seq(
+      field('function', $._expression),
+      field('arguments', $.arguments),
+    )),
 
-      return choice(
-        ...table.map(([precedence, operators]) =>
-          prec.left(
-            precedence,
-            seq(
-              field('left', $._expression),
-              field('operator', choice(...operators)),
-              field('right', $._expression),
-            ),
-          ),
-        ),
-      );
-    },
+    arguments: $ => seq('(', optional(commaSep1($._expression)), ')'),
 
-    unary_expression: ($) =>
-      prec(
-        PREC.unary,
-        seq(
-          field('operator', choice('!', '-', '+')),
-          field('argument', $._expression),
-        ),
-      ),
+    member_expression: $ => prec.left(PREC.postfix, seq(
+      field('object', $._expression),
+      '.',
+      field('property', $.identifier),
+    )),
 
-    call_expression: ($) =>
-      prec(
-        PREC.call,
-        seq(
-          field('function', $._expression),
-          field('arguments', $.argument_list),
-        ),
-      ),
+    index_expression: $ => prec.left(PREC.postfix, seq(
+      field('object', $._expression),
+      '[',
+      field('index', $._expression),
+      ']',
+    )),
 
-    argument_list: ($) =>
-      seq('(', optional(seq(commaSep1($._expression), optional(','))), ')'),
+    // decode<T>(json)   deserialize<T>(text)
+    decode_expression: $ => seq(
+      choice('decode', 'deserialize'),
+      '<',
+      field('type', $._type),
+      '>',
+      '(',
+      field('argument', $._expression),
+      ')',
+    ),
 
-    member_expression: ($) =>
-      prec(
-        PREC.member,
-        seq(
-          field('object', $._expression),
-          '.',
-          field('property', $.identifier),
-        ),
-      ),
+    // ---- literals -----------------------------------------------------------
 
-    index_expression: ($) =>
-      prec(
-        PREC.member,
-        seq(
-          field('object', $._expression),
-          '[',
-          field('index', $._expression),
-          ']',
-        ),
-      ),
+    integer: _ => token(/[0-9][0-9_]*/),
 
-    parenthesized_expression: ($) => seq('(', $._expression, ')'),
+    float: _ => token(/[0-9][0-9_]*\.[0-9][0-9_]*/),
 
-    // { name: "Jane", age: 25 }
-    object_literal: ($) =>
-      seq('{', optional(seq(commaSep1($.object_field), optional(','))), '}'),
+    boolean: _ => choice('true', 'false'),
 
-    object_field: ($) =>
-      seq(
-        field('key', choice($.identifier, $.string)),
-        ':',
-        field('value', $._expression),
-      ),
+    string: $ => choice(
+      seq('"', repeat(choice(alias($._double_string_content, $.string_content), $.escape_sequence)), '"'),
+      seq("'", repeat(choice(alias($._single_string_content, $.string_content), $.escape_sequence)), "'"),
+    ),
 
-    // [person, { name: "Jane", age: 25 }]
-    array_literal: ($) =>
-      seq('[', optional(seq(commaSep1($._expression), optional(','))), ']'),
+    _double_string_content: _ => token.immediate(prec(1, /[^"\\\n]+/)),
+    _single_string_content: _ => token.immediate(prec(1, /[^'\\\n]+/)),
 
-    // ───────────────────────── Literals & tokens ─────────────────────────
-    boolean: (_) => choice('true', 'false'),
+    escape_sequence: _ => token.immediate(/\\[ntr0\\"']/),
 
-    integer: (_) =>
-      token(
-        choice(
-          /0[xX][0-9a-fA-F][0-9a-fA-F_]*/,
-          /0[bB][01][01_]*/,
-          /\d[\d_]*/,
-        ),
-      ),
+    // `...` : multiline, no escapes, no interpolation
+    raw_string: _ => token(/`[^`]*`/),
 
-    // Requires digits on both sides of '.', so `0..=10` lexes as int, '..=', int.
-    float: (_) => token(/\d[\d_]*\.\d[\d_]*([eE][+-]?\d+)?/),
+    // ---- misc ---------------------------------------------------------------
 
-    string: ($) =>
-      seq(
-        '"',
-        repeat(choice($.string_content, $.escape_sequence)),
-        '"',
-      ),
+    identifier: _ => /[A-Za-z_][A-Za-z0-9_]*/,
 
-    string_content: (_) => token.immediate(prec(1, /[^"\\\n]+/)),
+    line_comment: _ => token(seq('//', /[^\n]*/)),
 
-    escape_sequence: (_) =>
-      token.immediate(seq('\\', choice(/[nrt0"'\\%]/, /x[0-9a-fA-F]{2}/, /u\{[0-9a-fA-F]+\}/))),
-
-    identifier: (_) => /[a-zA-Z_][a-zA-Z0-9_]*/,
-
-    comment: (_) =>
-      token(
-        choice(
-          seq('//', /[^\r\n]*/),
-          seq('/*', /[^*]*\*+([^/*][^*]*\*+)*/, '/'),
-        ),
-      ),
+    block_comment: _ => token(seq('/*', /[^*]*\*+([^/*][^*]*\*+)*/, '/')),
   },
 });
 

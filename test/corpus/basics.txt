@@ -7,9 +7,9 @@ const APP_NAME: str = "PhotoCraft";
 --------------------------------------------------------------------------------
 
 (source_file
-  (const_declaration
+  (variable_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier)
     value: (string
       (string_content))))
 
@@ -25,15 +25,14 @@ json Person = {
 --------------------------------------------------------------------------------
 
 (source_file
-  (json_declaration
+  (object_declaration
     name: (identifier)
-    body: (json_type
-      (json_field
-        name: (identifier)
-        type: (primitive_type))
-      (json_field
-        name: (identifier)
-        type: (primitive_type)))))
+    (field_declaration
+      name: (identifier)
+      type: (type_identifier))
+    (field_declaration
+      name: (identifier)
+      type: (type_identifier))))
 
 ================================================================================
 function with default parameter
@@ -54,14 +53,14 @@ fn greet(person: Person, prefix: str = "Hello") {
         type: (type_identifier))
       (parameter
         name: (identifier)
-        type: (primitive_type)
+        type: (type_identifier)
         default: (string
           (string_content))))
     body: (block
       (expression_statement
         (call_expression
           function: (identifier)
-          arguments: (argument_list
+          arguments: (arguments
             (string
               (string_content))
             (identifier)
@@ -85,8 +84,8 @@ fn is_adult(age: int): bool {
     parameters: (parameter_list
       (parameter
         name: (identifier)
-        type: (primitive_type)))
-    return_type: (primitive_type)
+        type: (type_identifier)))
+    return_type: (type_identifier)
     body: (block
       (return_statement
         (binary_expression
@@ -111,19 +110,19 @@ fn main() {
     name: (identifier)
     parameters: (parameter_list)
     body: (block
-      (let_declaration
+      (variable_declaration
         name: (identifier)
         type: (generic_type
-          name: (type_identifier)
+          (type_identifier)
           (type_identifier))
         value: (array_literal
           (identifier)
           (object_literal
-            (object_field
+            (pair
               key: (identifier)
               value: (string
                 (string_content)))
-            (object_field
+            (pair
               key: (identifier)
               value: (integer))))))))
 
@@ -140,14 +139,13 @@ for i in 0..=10000 {
 (source_file
   (for_statement
     variable: (identifier)
-    iterable: (range_expression
-      start: (integer)
-      end: (integer))
+    iterable: (integer)
+    end: (integer)
     body: (block
       (expression_statement
         (call_expression
           function: (identifier)
-          arguments: (argument_list
+          arguments: (arguments
             (string
               (string_content))
             (identifier)))))))
@@ -189,7 +187,7 @@ if is_adult(person.age) {
   (if_statement
     condition: (call_expression
       function: (identifier)
-      arguments: (argument_list
+      arguments: (arguments
         (member_expression
           object: (identifier)
           property: (identifier))))
@@ -197,7 +195,7 @@ if is_adult(person.age) {
       (expression_statement
         (call_expression
           function: (identifier)
-          arguments: (argument_list
+          arguments: (arguments
             (string
               (string_content))))))
     alternative: (else_clause
@@ -205,7 +203,7 @@ if is_adult(person.age) {
         (expression_statement
           (call_expression
             function: (identifier)
-            arguments: (argument_list
+            arguments: (arguments
               (string
                 (string_content)))))))))
 
@@ -220,9 +218,9 @@ let status: str = person.age >= 18
 --------------------------------------------------------------------------------
 
 (source_file
-  (let_declaration
+  (variable_declaration
     name: (identifier)
-    type: (primitive_type)
+    type: (type_identifier)
     value: (ternary_expression
       condition: (binary_expression
         left: (member_expression
@@ -246,9 +244,9 @@ main();
 --------------------------------------------------------------------------------
 
 (source_file
-  (comment)
-  (comment)
+  (line_comment)
+  (block_comment)
   (expression_statement
     (call_expression
       function: (identifier)
-      arguments: (argument_list))))
+      arguments: (arguments))))

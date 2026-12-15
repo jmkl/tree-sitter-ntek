@@ -1,71 +1,85 @@
-; ── Comments ──
-(comment) @comment
+; ntek highlights. Later patterns win in most editors, so the specific
+; (predicate-based) patterns come last.
 
-; ── Literals ──
+; ---- comments ---------------------------------------------------------------
+(line_comment) @comment
+(block_comment) @comment
+
+; ---- keywords ---------------------------------------------------------------
+["let" "const" "enum" "match" "import"] @keyword
+"fn" @keyword.function
+"return" @keyword.return
+["if" "else"] @keyword.conditional
+["while" "for"] @keyword.repeat
+"in" @keyword
+(object_declaration "json" @keyword)
+(boolean) @boolean
+
+; ---- types ------------------------------------------------------------------
+(primitive_type) @type.builtin
+(type_identifier) @type
+(object_declaration name: (identifier) @type)
+(enum_declaration name: (identifier) @type)
+(scoped_identifier path: (identifier) @type)
+(scoped_identifier name: (identifier) @constant)
+(decode_expression ["decode" "deserialize"] @function.builtin)
+
+; ---- declarations -----------------------------------------------------------
+(function_declaration name: (identifier) @function)
+(parameter name: (identifier) @variable.parameter)
+(field_declaration name: (identifier) @property)
+(variable_declaration name: (identifier) @variable)
+(variable_declaration "const" name: (identifier) @constant)
+(for_statement variable: (identifier) @variable)
+(for_statement value: (identifier) @variable)
+(pattern (identifier) @variable)
+
+; ---- expressions ------------------------------------------------------------
+(call_expression function: (identifier) @function.call)
+(call_expression function: (member_expression property: (identifier) @function.method.call))
+(member_expression property: (identifier) @property)
+(pair key: (identifier) @property)
+(pair key: (string) @property)
+(identifier) @variable
+
+; ---- literals ---------------------------------------------------------------
+(integer) @number
+(float) @number.float
 (string) @string
 (string_content) @string
 (escape_sequence) @string.escape
-(integer) @number
-(float) @number
-(boolean) @boolean
+(raw_string) @string
 
-; ── Types ──
-(primitive_type) @type.builtin
-(type_identifier) @type
+; ---- operators and punctuation ----------------------------------------------
+["+" "-" "*" "/" "%" "==" "!=" "<" ">" "<=" ">=" "&&" "||" "!"
+ "=" "+=" "-=" "*=" "/=" "?" ".." "..=" "=>" "|"] @operator
+["(" ")" "[" "]" "{" "}"] @punctuation.bracket
+["," ";" ":" "." "::"] @punctuation.delimiter
+(generic_type ["<" ">"] @punctuation.bracket)
+(decode_expression ["<" ">"] @punctuation.bracket)
 
-; ── Declarations ──
-(const_declaration name: (identifier) @constant)
-(json_declaration name: (identifier) @type)
-(json_field name: (identifier) @property)
-(function_declaration name: (identifier) @function)
-(parameter name: (identifier) @variable.parameter)
-(let_declaration name: (identifier) @variable)
-(for_statement variable: (identifier) @variable)
+; ---- built-ins (match by name) ----------------------------------------------
+((identifier) @constant.builtin
+ (#eq? @constant.builtin "null"))
 
-; ── Calls & members ──
-(call_expression function: (identifier) @function.call)
-(call_expression
-  function: (member_expression property: (identifier) @function.method))
-(member_expression property: (identifier) @property)
-(object_field key: (identifier) @property)
+((identifier) @type.builtin
+ (#match? @type.builtin "^(int|float|bool|str)$"))
 
-; ── ALL_CAPS identifiers are constants ──
-((identifier) @constant
-  (#match? @constant "^[A-Z][A-Z0-9_]*$"))
+((type_identifier) @type.builtin
+ (#match? @type.builtin "^(int|float|bool|str|void|vec|option|result)$"))
 
-; ── Fallback ──
-(identifier) @variable
+((call_expression function: (identifier) @function.builtin)
+ (#match? @function.builtin "^(print|format|typeof|int|float|str|abs|min|max|floor|ceil|round|sqrt|pow|serialize|serialize_pretty|json_parse)$"))
 
-; ── Keywords ──
-[
-  "const"
-  "let"
-  "json"
-  "fn"
-] @keyword
+((identifier) @function.builtin
+ (#eq? @function.builtin "typeof"))
 
-[
-  "if"
-  "else"
-  "for"
-  "in"
-  "while"
-  "break"
-  "continue"
-] @keyword.control
+((call_expression
+   function: (member_expression property: (identifier) @function.builtin))
+ (#match? @function.builtin "^(len|is_empty|push|pop|insert|remove|reverse|sort|extend|clear|contains|index_of|first|last|get|slice|join|keys|values|has|as_int|as_float|as_str|as_bool|as_vec|is_null|to_upper|to_lower|trim|trim_start|trim_end|starts_with|ends_with|find|replace|split|chars|repeat|to_int|to_float)$"))
 
-"return" @keyword.return
+((pattern (identifier) @constructor)
+ (#match? @constructor "^(some|ok|err|none)$"))
 
-; ── Operators ──
-[
-  "=" "+=" "-=" "*=" "/=" "%="
-  "==" "!=" "<" "<=" ">" ">="
-  "+" "-" "*" "/" "%"
-  "&&" "||" "!"
-  ".." "..="
-  "?"
-] @operator
-
-; ── Punctuation ──
-[ "(" ")" "[" "]" "{" "}" ] @punctuation.bracket
-[ "," ";" "." ":" ] @punctuation.delimiter
+((pattern (identifier) @variable.builtin)
+ (#eq? @variable.builtin "_"))

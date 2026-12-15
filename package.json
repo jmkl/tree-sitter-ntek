@@ -1,24 +1,24 @@
 {
   "name": "tree-sitter-ntek",
   "version": "0.1.0",
-  "description": "Tree-sitter grammar for the ntek language",
-  "main": "bindings/node",
-  "keywords": ["parser", "tree-sitter", "ntek"],
+  "description": "ntek grammar for tree-sitter",
   "license": "MIT",
-  "files": ["grammar.js", "queries/*", "src/**"],
-  "devDependencies": {
-    "tree-sitter-cli": "^0.27.0"
-  },
+  "keywords": ["parser", "tree-sitter", "ntek", "json"],
   "scripts": {
     "generate": "tree-sitter generate",
     "test": "tree-sitter test",
-    "parse": "tree-sitter parse"
+    "parse": "tree-sitter parse examples/payload.ntek",
+    "highlight": "tree-sitter highlight examples/payload.ntek"
+  },
+  "devDependencies": {
+    "tree-sitter-cli": "^0.25.0"
   },
   "tree-sitter": [
     {
       "scope": "source.ntek",
       "file-types": ["ntek"],
-      "highlights": "queries/highlights.scm"
+      "highlights": "queries/highlights.scm",
+      "locals": "queries/locals.scm"
     }
   ]
 }

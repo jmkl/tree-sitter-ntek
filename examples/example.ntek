@@ -1,7 +1,4 @@
-// Canonical example from spec §19.
-
-const APP_NAME: str = "PhotoCraft";
-
+const APP_NAME: str = "Hello Ntek";
 json Person = {
     name: str,
     age: int
