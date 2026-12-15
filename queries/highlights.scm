@@ -48,7 +48,8 @@
 (string) @string
 (string_content) @string
 (escape_sequence) @string.escape
-(raw_string) @string
+(template_string) @string
+(interpolation ["${" "}"] @punctuation.bracket)
 
 ; ---- operators and punctuation ----------------------------------------------
 ["+" "-" "*" "/" "%" "==" "!=" "<" ">" "<=" ">=" "&&" "||" "!"

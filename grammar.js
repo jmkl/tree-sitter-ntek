@@ -207,7 +207,7 @@ module.exports = grammar({
       $.float,
       $.boolean,
       $.string,
-      $.raw_string,
+      $.template_string,
       $.scoped_identifier,
       $.match_expression,
       $.array_literal,
@@ -332,8 +332,25 @@ module.exports = grammar({
 
     escape_sequence: _ => token.immediate(/\\[ntr0\\"']/),
 
-    // `...` : multiline, no escapes, no interpolation
-    raw_string: _ => token(/`[^`]*`/),
+    // `...` : multiline template string, no escapes; `${expr}` interpolates
+    // any expression (JS-style), all other braces/dollars are literal text
+    template_string: $ => seq(
+      '`',
+      repeat(choice(
+        alias($.template_content, $.string_content),
+        alias($.template_dollar, $.string_content),
+        $.interpolation,
+      )),
+      '`',
+    ),
+
+    template_content: _ => token.immediate(prec(1, /[^`$]+/)),
+
+    // A lone `$` (not followed by `{`) is literal content; at a real `${`
+    // the longer interpolation opener wins the lexer's longest match.
+    template_dollar: _ => token.immediate('$'),
+
+    interpolation: $ => seq('${', field('expression', $._expression), '}'),
 
     // ---- misc ---------------------------------------------------------------
 

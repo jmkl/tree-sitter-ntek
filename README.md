@@ -71,5 +71,10 @@ VS Code does not use tree-sitter for highlighting; it needs a TextMate grammar
   parse as `type_identifier` and are highlighted by name in `highlights.scm`.
 - Format placeholders (`{}`, `{name}`) live inside ordinary string literals, so the
   grammar does not treat them specially.
+- Backtick template strings are parsed into `template_string` nodes with
+  `string_content` and `interpolation` (`${expr}`, JS-style) children; all
+  other braces/dollars are literal content. (The language lexer itself ends
+  a template at the first backtick, so a nested template inside an
+  interpolation does not compile, even though the grammar can represent it.)
 - `match` appears as both `match_statement` and `match_expression`; the pair is
   declared in `conflicts`.

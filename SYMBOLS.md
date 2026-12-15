@@ -52,7 +52,7 @@ File extension: `.ntek`. Comments: `// line`, `/* block */`.
 | float | `2.5` |
 | bool | `true` `false` |
 | string | `"text"` or `'text'`, escapes `\n \t \r \0 \\ \" \'` |
-| raw string | `` `multi-line, no escapes` `` |
+| template string | `` `...${expr}...` `` multi-line, no escapes; `${expr}` interpolates (JS-style), other braces/dollars are literal |
 | array | `[1, 2, 3]` |
 | object | `{ key: value, "quoted key": value }` |
 
@@ -79,7 +79,7 @@ File extension: `.ntek`. Comments: `// line`, `/* block */`.
 | parameters | `@variable.parameter` |
 | numbers | `@number` / `@number.float` |
 | strings | `@string` |
-| escapes, `{{` `}}` | `@string.escape` |
+| escapes (in `""`/`''` strings) | `@string.escape` |
 | operators | `@operator` |
 | brackets / delimiters | `@punctuation.bracket` / `@punctuation.delimiter` |
 | comments | `@comment` |

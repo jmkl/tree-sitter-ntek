@@ -227,7 +227,8 @@ let raw: str = `raw text`;
   (variable_declaration
     (identifier)
     (type_identifier)
-    (raw_string)))
+    (template_string
+      (string_content))))
 
 ===========
 expressions
@@ -483,4 +484,44 @@ let s = format(`{{"id": {id}}}`);
     (call_expression
       (identifier)
       (arguments
-        (raw_string)))))
+        (template_string
+          (string_content))))))
+
+==================
+template strings
+==================
+
+let data = 12;
+let result = `
+console.log(${data})
+`;
+let payload = `{"id": ${data}, "again": ${ {a: 7}.a }}`;
+
+---
+
+(source_file
+  (variable_declaration
+    (identifier)
+    (integer))
+  (variable_declaration
+    (identifier)
+    (template_string
+      (string_content)
+      (interpolation
+        (identifier))
+      (string_content)))
+  (variable_declaration
+    (identifier)
+    (template_string
+      (string_content)
+      (interpolation
+        (identifier))
+      (string_content)
+      (interpolation
+        (member_expression
+          (object_literal
+            (pair
+              (identifier)
+              (integer)))
+          (identifier)))
+      (string_content))))
