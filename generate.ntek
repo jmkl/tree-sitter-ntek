@@ -108,25 +108,6 @@ fn git(args: vec<str>): result<str, str> {
     return out.trim();
 }
 
-fn copy_file(src: str, dst: str): result<bool, str> {
-    write_file(dst, read_file(src)?)?;
-    return true;
-}
-
-fn copy_tree(src: str, dst: str): result<bool, str> {
-    make_dir(dst)?;
-    for name in list_dir(src)? {
-        let s: str = src + "/" + name;
-        let d: str = dst + "/" + name;
-        if is_dir(s) {
-            copy_tree(s, d)?;
-        } else {
-            copy_file(s, d)?;
-        }
-    }
-    return true;
-}
-
 fn remove_dir_if_exists(path: str): result<bool, str> {
     if is_dir(path) {
         remove_dir(path)?;
@@ -210,7 +191,7 @@ fn main2(): result<bool, str> {
 
     // Native stub registering the ntek-lsp language server (see zed-extension/).
     copy_file("zed-extension/Cargo.toml", "generate/zed/Cargo.toml")?;
-    copy_tree("zed-extension/src", "generate/zed/src")?;
+    copy_dir("zed-extension/src", "generate/zed/src")?;
 
     // Zed clones the grammar into generate/zed/grammars/<name> and refuses to
     // reuse a checkout whose origin is not `repository` ("already exists, but
@@ -227,7 +208,7 @@ fn main2(): result<bool, str> {
     }
 
     remove_dir_if_exists("generate/helix/queries")?;
-    copy_tree("queries", "generate/helix/queries")?;
+    copy_dir("queries", "generate/helix/queries")?;
 
     // Zed indents use @indent/@end captures, Helix @indent.begin/@end/@branch:
     // install the Zed variant under the standard name.
