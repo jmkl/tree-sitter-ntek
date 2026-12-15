@@ -4,4 +4,4 @@ build/
 *.so
 *.dylib
 *.dll
-target/
+generate/
