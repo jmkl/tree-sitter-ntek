@@ -124,4 +124,8 @@ let zed_ntek = $zed | path join "languages" | path join "ntek"
 rm -rf $zed_ntek
 mkdir $zed_ntek
 cp -r -a ($"($source)/*" | into glob ) $zed_ntek
+# Zed indents use @indent/@end captures, Helix @indent.begin/@end/@branch:
+# install the Zed variant under the standard name.
+cp ($source | path join "indents-zed.scm") ($zed_ntek | path join "indents.scm")
+rm ($zed_ntek | path join "indents-zed.scm")
 $ntek_config_zed | to toml | save -f ($zed_ntek | path join "config.toml")
