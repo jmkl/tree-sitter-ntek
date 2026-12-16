@@ -662,3 +662,40 @@ let r: int = (try risky(2))?;
             (identifier)
             (arguments
               (integer))))))))
+
+===============
+@global decl
+===============
+
+@global SHOW: bool = false;
+@global COUNT = 0;
+
+---
+
+(source_file
+  (global_declaration
+    (identifier)
+    (type_identifier)
+    (boolean))
+  (global_declaration
+    (identifier)
+    (integer)))
+
+====================
+@js declaration
+====================
+
+@js toggleLayer(value: bool) {
+  if (value) { console.log(value); }
+}@
+
+---
+
+(source_file
+  (js_declaration
+    (identifier)
+    (parameter_list
+      (parameter
+        (identifier)
+        (type_identifier)))
+    (js_body)))

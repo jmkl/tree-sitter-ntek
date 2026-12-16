@@ -6,7 +6,7 @@
 (block_comment) @comment
 
 ; ---- keywords ---------------------------------------------------------------
-["let" "const" "enum" "match" "import" "try"] @keyword
+["let" "const" "enum" "match" "import" "try" "@global" "@js"] @keyword
 "fn" @keyword.function
 "return" @keyword.return
 ["if" "else"] @keyword.conditional
@@ -30,6 +30,8 @@
 (field_declaration name: (identifier) @property)
 (variable_declaration name: (identifier) @variable)
 (variable_declaration "const" name: (identifier) @constant)
+(global_declaration name: (identifier) @constant)
+(js_declaration name: (identifier) @function)
 (for_statement variable: (identifier) @variable)
 (for_statement value: (identifier) @variable)
 (pattern (identifier) @variable)

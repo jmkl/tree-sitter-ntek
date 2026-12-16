@@ -43,6 +43,8 @@ module.exports = grammar({
 
     _statement: $ => choice(
       $.variable_declaration,
+      $.global_declaration,
+      $.js_declaration,
       $.function_declaration,
       $.object_declaration,
       $.enum_declaration,
@@ -66,6 +68,28 @@ module.exports = grammar({
       field('value', $._expression),
       ';',
     ),
+
+    // @global NAME[: type] = value; — persistent, mutable, uppercase name
+    global_declaration: $ => seq(
+      '@global',
+      field('name', $.identifier),
+      optional(seq(':', field('type', $._type))),
+      '=',
+      field('value', $._expression),
+      ';',
+    ),
+
+    // @js name(params) { raw JavaScript }@ — body is raw text up to }@
+    js_declaration: $ => seq(
+      '@js',
+      field('name', $.identifier),
+      field('parameters', $.parameter_list),
+      '{',
+      field('body', $.js_body),
+      '}@',
+    ),
+
+    js_body: $ => repeat1(choice(/[^}]+/, seq('}', choice(/\s/, /[^\s@}]/)))),
 
     function_declaration: $ => seq(
       'fn',
