@@ -10,4 +10,4 @@
 (match_expression "}" @end) @indent
 (parameter_list ")" @end) @indent
 (arguments ")" @end) @indent
-(js_block "}@" @end) @indent
+(js_declaration "}@" @end) @indent

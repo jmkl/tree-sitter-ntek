@@ -8,7 +8,7 @@
   (match_expression)
   (parameter_list)
   (arguments)
-  (js_block)
+  (js_declaration)
 ] @indent.begin
 
 [ "}" "]" ")" "}@" ] @indent.end @indent.branch
