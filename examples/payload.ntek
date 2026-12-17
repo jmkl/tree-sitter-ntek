@@ -1,5 +1,10 @@
 // Receive JSON text, validate it into typed values, build a JSON reply.
 // Run with:  cargo run -- run examples/payload.ntek
+@global MIN:int = 30;
+
+@js hello(){
+console.log("Hello world");
+}@
 
 json Address = { city: str, zip: option<str> };
 json User = { name: str, age: int, address: Address, nick: option<str> };
