@@ -8,11 +8,7 @@
   (match_expression)
   (parameter_list)
   (arguments)
+  (js_block)
 ] @indent.begin
 
-[ "}" "]" ")" ] @indent.end @indent.branch
-[
-  (js_block)
-] @indent
-
-"}@" @outdent
+[ "}" "]" ")" "}@" ] @indent.end @indent.branch
