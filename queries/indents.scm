@@ -11,3 +11,8 @@
 ] @indent.begin
 
 [ "}" "]" ")" ] @indent.end @indent.branch
+[
+  (js_block)
+] @indent
+
+"}@" @outdent
