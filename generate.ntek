@@ -174,7 +174,7 @@ fn main2(): result<bool, str> {
         grammar: "ntek",
         path_suffixes: ["ntek"],
         line_comments: ["// "],
-        tab_size: 4,
+        tab_size: 2,
         autoclose_before: ";:.,=}])>",
         brackets: [
             { start: "{", end: "}", close: true, newline: true },
