@@ -211,12 +211,17 @@ fn main2(): result<bool, str> {
     copy_dir("queries", "generate/helix/queries")?;
 
     // Zed indents use @indent/@end captures, Helix @indent.begin/@end/@branch:
-    // install the Zed variant under the standard name.
+    // install the Zed variant under the standard name. The Helix indents.scm
+    // must be skipped — "indents-zed.scm" < "indents.scm" sorts first, so
+    // copying both would let the Helix file overwrite the Zed one.
     let zed_ntek: str = "generate/zed/languages/ntek";
     remove_dir_if_exists(zed_ntek)?;
     for name in list_dir("queries")? {
         let src: str = "queries/" + name;
         if is_dir(src) {
+            continue;
+        }
+        if name == "indents.scm" {
             continue;
         }
         let dest_name: str = name == "indents-zed.scm" ? "indents.scm" : name;
