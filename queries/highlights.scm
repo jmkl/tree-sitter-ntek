@@ -1,9 +1,14 @@
-; ntek highlights. Later patterns win in most editors, so the specific
-; (predicate-based) patterns come last.
+; ntek highlights. Later patterns win in most editors (Zed, Helix), so
+; the generic identifier capture comes FIRST and every specific pattern
+; (declarations, calls, properties, predicates) is placed after it.
 
 ; ---- comments ---------------------------------------------------------------
 (line_comment) @comment
 (block_comment) @comment
+((line_comment) @comment.documentation
+ (#match? @comment.documentation "^///[^/]"))
+((block_comment) @comment.documentation
+ (#match? @comment.documentation "^/[*][*][^*]"))
 
 ; ---- keywords ---------------------------------------------------------------
 ["let" "const" "enum" "match" "import" "try" "@global" "@js"] @keyword
@@ -18,34 +23,6 @@
 ; ---- types ------------------------------------------------------------------
 (primitive_type) @type.builtin
 (type_identifier) @type
-(object_declaration name: (identifier) @type)
-(enum_declaration name: (identifier) @type)
-(scoped_identifier path: (identifier) @type)
-(scoped_identifier name: (identifier) @constant)
-(decode_expression ["decode" "deserialize"] @function.builtin)
-
-; ---- declarations -----------------------------------------------------------
-(function_declaration name: (identifier) @function)
-(parameter name: (identifier) @variable.parameter)
-(field_declaration name: (identifier) @property)
-(variable_declaration name: (identifier) @variable)
-(variable_declaration "const" name: (identifier) @constant)
-(tuple_pattern (identifier) @variable)
-(variable_declaration "const" name: (tuple_pattern (identifier) @constant))
-(global_declaration name: (identifier) @constant)
-(js_declaration name: (identifier) @function)
-(for_statement variable: (identifier) @variable)
-(for_statement value: (identifier) @variable)
-(pattern (identifier) @variable)
-
-; ---- expressions ------------------------------------------------------------
-(call_expression function: (identifier) @function.call)
-(call_expression function: (member_expression property: (identifier) @function.method.call))
-(member_expression property: (identifier) @property)
-(tuple_index) @number
-(pair key: (identifier) @property)
-(pair key: (string) @property)
-(identifier) @variable
 
 ; ---- literals ---------------------------------------------------------------
 (integer) @number
@@ -63,8 +40,47 @@
 ["," ";" ":" "." "::"] @punctuation.delimiter
 (generic_type ["<" ">"] @punctuation.bracket)
 (decode_expression ["<" ">"] @punctuation.bracket)
+(tuple_index) @number
 
-; ---- built-ins (match by name) ----------------------------------------------
+; ---- generic fallback (must precede every specific identifier capture) -----
+(identifier) @variable
+
+; SCREAMING_SNAKE names (@global / const references) read as constants.
+; Specific patterns below (object keys, params, fn names) override this.
+((identifier) @constant
+ (#match? @constant "^[A-Z][A-Z0-9]*(_[A-Z0-9]+)+$|^[A-Z]{2,}$"))
+
+; PascalCase names in match patterns are enum variants.
+((pattern (identifier) @constant)
+ (#match? @constant "^[A-Z][A-Za-z0-9_]*$"))
+
+; ---- declarations -----------------------------------------------------------
+(function_declaration name: (identifier) @function)
+(js_declaration name: (identifier) @function)
+(parameter name: (identifier) @variable.parameter)
+(field_declaration name: (identifier) @property)
+(variable_declaration "const" name: (identifier) @constant)
+(tuple_pattern (identifier) @variable)
+(variable_declaration "const" name: (tuple_pattern (identifier) @constant))
+(global_declaration name: (identifier) @constant)
+(object_declaration name: (identifier) @type)
+; enum variants first, then the enum name itself wins back @type.
+(enum_declaration (identifier) @constant)
+(enum_declaration name: (identifier) @type)
+(for_statement variable: (identifier) @variable)
+(for_statement value: (identifier) @variable)
+
+; ---- expressions ------------------------------------------------------------
+(call_expression function: (identifier) @function.call)
+(call_expression function: (member_expression property: (identifier) @function.method.call))
+(member_expression property: (identifier) @property)
+(pair key: (identifier) @property)
+(pair key: (string) @property)
+(scoped_identifier path: (identifier) @type)
+(scoped_identifier name: (identifier) @constant)
+(decode_expression ["decode" "deserialize"] @function.builtin)
+
+; ---- built-ins (match by name, last so they win) -----------------------------
 ((identifier) @constant.builtin
  (#eq? @constant.builtin "null"))
 
