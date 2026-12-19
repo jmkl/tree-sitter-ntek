@@ -747,3 +747,32 @@ print("{}", t.0.1);
             (identifier)
             (tuple_index))
           (tuple_index))))))
+
+================
+defer expression
+================
+
+let d = defer save_and_send(1);
+let pair = { label: "x", action: defer save_and_send() };
+
+---
+
+(source_file
+  (variable_declaration
+    (identifier)
+    (defer_expression
+      (identifier)
+      (arguments
+        (integer))))
+  (variable_declaration
+    (identifier)
+    (object_literal
+      (pair
+        (identifier)
+        (string
+          (string_content)))
+      (pair
+        (identifier)
+        (defer_expression
+          (identifier)
+          (arguments))))))

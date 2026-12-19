@@ -32,6 +32,10 @@
           "named": true
         },
         {
+          "type": "defer_expression",
+          "named": true
+        },
+        {
           "type": "float",
           "named": true
         },
@@ -136,6 +140,10 @@
         },
         {
           "type": "decode_expression",
+          "named": true
+        },
+        {
+          "type": "defer_expression",
           "named": true
         },
         {
@@ -290,6 +298,10 @@
             "named": true
           },
           {
+            "type": "defer_expression",
+            "named": true
+          },
+          {
             "type": "float",
             "named": true
           },
@@ -395,6 +407,10 @@
           },
           {
             "type": "decode_expression",
+            "named": true
+          },
+          {
+            "type": "defer_expression",
             "named": true
           },
           {
@@ -555,6 +571,10 @@
           },
           {
             "type": "decode_expression",
+            "named": true
+          },
+          {
+            "type": "defer_expression",
             "named": true
           },
           {
@@ -761,6 +781,10 @@
             "named": true
           },
           {
+            "type": "defer_expression",
+            "named": true
+          },
+          {
             "type": "float",
             "named": true
           },
@@ -874,6 +898,10 @@
             "named": true
           },
           {
+            "type": "defer_expression",
+            "named": true
+          },
+          {
             "type": "float",
             "named": true
           },
@@ -972,6 +1000,32 @@
     }
   },
   {
+    "type": "defer_expression",
+    "named": true,
+    "fields": {
+      "arguments": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "arguments",
+            "named": true
+          }
+        ]
+      },
+      "function": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "else_clause",
     "named": true,
     "fields": {},
@@ -1046,6 +1100,10 @@
         },
         {
           "type": "decode_expression",
+          "named": true
+        },
+        {
+          "type": "defer_expression",
           "named": true
         },
         {
@@ -1204,6 +1262,10 @@
             "named": true
           },
           {
+            "type": "defer_expression",
+            "named": true
+          },
+          {
             "type": "float",
             "named": true
           },
@@ -1303,6 +1365,10 @@
           },
           {
             "type": "decode_expression",
+            "named": true
+          },
+          {
+            "type": "defer_expression",
             "named": true
           },
           {
@@ -1615,6 +1681,10 @@
             "named": true
           },
           {
+            "type": "defer_expression",
+            "named": true
+          },
+          {
             "type": "float",
             "named": true
           },
@@ -1730,6 +1800,10 @@
           },
           {
             "type": "decode_expression",
+            "named": true
+          },
+          {
+            "type": "defer_expression",
             "named": true
           },
           {
@@ -1852,6 +1926,10 @@
           },
           {
             "type": "decode_expression",
+            "named": true
+          },
+          {
+            "type": "defer_expression",
             "named": true
           },
           {
@@ -1978,6 +2056,10 @@
             "named": true
           },
           {
+            "type": "defer_expression",
+            "named": true
+          },
+          {
             "type": "float",
             "named": true
           },
@@ -2077,6 +2159,10 @@
           },
           {
             "type": "decode_expression",
+            "named": true
+          },
+          {
+            "type": "defer_expression",
             "named": true
           },
           {
@@ -2185,6 +2271,10 @@
           },
           {
             "type": "decode_expression",
+            "named": true
+          },
+          {
+            "type": "defer_expression",
             "named": true
           },
           {
@@ -2338,6 +2428,10 @@
           },
           {
             "type": "decode_expression",
+            "named": true
+          },
+          {
+            "type": "defer_expression",
             "named": true
           },
           {
@@ -2501,6 +2595,10 @@
             "named": true
           },
           {
+            "type": "defer_expression",
+            "named": true
+          },
+          {
             "type": "float",
             "named": true
           },
@@ -2616,6 +2714,10 @@
           },
           {
             "type": "decode_expression",
+            "named": true
+          },
+          {
+            "type": "defer_expression",
             "named": true
           },
           {
@@ -2737,6 +2839,10 @@
             "named": true
           },
           {
+            "type": "defer_expression",
+            "named": true
+          },
+          {
             "type": "float",
             "named": true
           },
@@ -2852,6 +2958,10 @@
           },
           {
             "type": "decode_expression",
+            "named": true
+          },
+          {
+            "type": "defer_expression",
             "named": true
           },
           {
@@ -3028,6 +3138,10 @@
             "named": true
           },
           {
+            "type": "defer_expression",
+            "named": true
+          },
+          {
             "type": "float",
             "named": true
           },
@@ -3133,6 +3247,10 @@
           },
           {
             "type": "decode_expression",
+            "named": true
+          },
+          {
+            "type": "defer_expression",
             "named": true
           },
           {
@@ -3291,6 +3409,10 @@
           "named": true
         },
         {
+          "type": "defer_expression",
+          "named": true
+        },
+        {
           "type": "float",
           "named": true
         },
@@ -3433,6 +3555,10 @@
             "named": true
           },
           {
+            "type": "defer_expression",
+            "named": true
+          },
+          {
             "type": "float",
             "named": true
           },
@@ -3538,6 +3664,10 @@
         },
         {
           "type": "decode_expression",
+          "named": true
+        },
+        {
+          "type": "defer_expression",
           "named": true
         },
         {
@@ -3788,6 +3918,10 @@
             "named": true
           },
           {
+            "type": "defer_expression",
+            "named": true
+          },
+          {
             "type": "float",
             "named": true
           },
@@ -3890,6 +4024,10 @@
             "named": true
           },
           {
+            "type": "defer_expression",
+            "named": true
+          },
+          {
             "type": "float",
             "named": true
           },
@@ -3989,6 +4127,10 @@
           },
           {
             "type": "decode_expression",
+            "named": true
+          },
+          {
+            "type": "defer_expression",
             "named": true
           },
           {
@@ -4097,6 +4239,10 @@
           },
           {
             "type": "decode_expression",
+            "named": true
+          },
+          {
+            "type": "defer_expression",
             "named": true
           },
           {
@@ -4218,6 +4364,10 @@
             "named": true
           },
           {
+            "type": "defer_expression",
+            "named": true
+          },
+          {
             "type": "float",
             "named": true
           },
@@ -4323,6 +4473,10 @@
         },
         {
           "type": "decode_expression",
+          "named": true
+        },
+        {
+          "type": "defer_expression",
           "named": true
         },
         {
@@ -4449,6 +4603,10 @@
           },
           {
             "type": "decode_expression",
+            "named": true
+          },
+          {
+            "type": "defer_expression",
             "named": true
           },
           {
@@ -4610,6 +4768,10 @@
             "named": true
           },
           {
+            "type": "defer_expression",
+            "named": true
+          },
+          {
             "type": "float",
             "named": true
           },
@@ -4725,6 +4887,10 @@
           },
           {
             "type": "decode_expression",
+            "named": true
+          },
+          {
+            "type": "defer_expression",
             "named": true
           },
           {
@@ -4974,6 +5140,10 @@
   },
   {
     "type": "decode",
+    "named": false
+  },
+  {
+    "type": "defer",
     "named": false
   },
   {

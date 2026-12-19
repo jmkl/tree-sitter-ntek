@@ -274,6 +274,7 @@ module.exports = grammar({
       $.lambda_expression,
       $.decode_expression,
       $.try_expression,
+      $.defer_expression,
     ),
 
     parenthesized_expression: $ => seq('(', $._expression, ')'),
@@ -387,6 +388,13 @@ module.exports = grammar({
     try_expression: $ => prec(PREC.unary, seq(
       'try',
       field('argument', $._expression),
+    )),
+
+    // `defer name(args)` — capture a call as data without executing it
+    defer_expression: $ => prec(PREC.unary, seq(
+      'defer',
+      field('function', $.identifier),
+      field('arguments', $.arguments),
     )),
 
     // `ok(expr)` / `err(expr)` / `some(expr)` constructors

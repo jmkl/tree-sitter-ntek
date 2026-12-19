@@ -17,6 +17,9 @@
 ["if" "else"] @keyword.conditional
 ["while" "for"] @keyword.repeat
 "in" @keyword
+; `defer` gets its own capture so themes can style it apart from other
+; keywords (e.g. italic) — falls back to @keyword where unstyled.
+(defer_expression "defer" @keyword.defer)
 (object_declaration "json" @keyword)
 (boolean) @boolean
 
@@ -74,8 +77,10 @@
 (call_expression function: (identifier) @function.call)
 (call_expression function: (member_expression property: (identifier) @function.method.call))
 (member_expression property: (identifier) @property)
-(pair key: (identifier) @property)
-(pair key: (string) @property)
+(defer_expression function: (identifier) @function.call)
+; Object-literal keys get their own capture (falls back to @property).
+(pair key: (identifier) @property.key)
+(pair key: (string) @property.key)
 (scoped_identifier path: (identifier) @type)
 (scoped_identifier name: (identifier) @constant)
 (decode_expression ["decode" "deserialize"] @function.builtin)
