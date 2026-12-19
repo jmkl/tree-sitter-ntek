@@ -201,7 +201,7 @@ fn main2(): result<bool, str> {
 
     // Zed checks out the committed rev, so uncommitted grammar changes are
     // not seen by Zed (only the query copies under languages/ are current).
-    let dirty: str = git(["status", "--porcelain", "--", "grammar.js", "src", "queries"])?;
+    let dirty: str = git(["status", "--porcelain", "--untracked-files=no", "--", "grammar.js", "src", "queries"])?;
     if dirty.len() > 0 {
         print("warning: uncommitted changes in grammar.js/src/queries; commit them first, Zed checks out a committed rev:");
         print(dirty);
