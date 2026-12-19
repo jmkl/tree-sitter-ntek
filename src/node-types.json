@@ -3837,6 +3837,10 @@
           "named": true
         },
         {
+          "type": "shebang",
+          "named": true
+        },
+        {
           "type": "variable_declaration",
           "named": true
         },
@@ -5222,6 +5226,10 @@
   {
     "type": "return",
     "named": false
+  },
+  {
+    "type": "shebang",
+    "named": true
   },
   {
     "type": "string_content",

@@ -776,3 +776,20 @@ let pair = { label: "x", action: defer save_and_send() };
         (defer_expression
           (identifier)
           (arguments))))))
+
+========
+shebang
+========
+
+#!/usr/bin/env ntek --unlimited
+#!@flag:untrusted
+let x = 1;
+
+---
+
+(source_file
+  (shebang)
+  (shebang)
+  (variable_declaration
+    (identifier)
+    (integer)))

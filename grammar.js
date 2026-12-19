@@ -37,7 +37,11 @@ module.exports = grammar({
   ],
 
   rules: {
-    source_file: $ => repeat($._statement),
+    // Leading `#!` lines (shebang + `#!@flag:` directives) are skipped
+    // before the first token, matching the lexer.
+    source_file: $ => seq(repeat($.shebang), repeat($._statement)),
+
+    shebang: _ => token(seq('#!', /[^\n]*/)),
 
     // ---- statements ---------------------------------------------------------
 

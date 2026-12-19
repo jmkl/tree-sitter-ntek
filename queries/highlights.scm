@@ -5,6 +5,7 @@
 ; ---- comments ---------------------------------------------------------------
 (line_comment) @comment
 (block_comment) @comment
+(shebang) @comment
 ((line_comment) @comment.documentation
  (#match? @comment.documentation "^///[^/]"))
 ((block_comment) @comment.documentation
