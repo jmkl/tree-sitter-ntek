@@ -30,6 +30,8 @@
 (field_declaration name: (identifier) @property)
 (variable_declaration name: (identifier) @variable)
 (variable_declaration "const" name: (identifier) @constant)
+(tuple_pattern (identifier) @variable)
+(variable_declaration "const" name: (tuple_pattern (identifier) @constant))
 (global_declaration name: (identifier) @constant)
 (js_declaration name: (identifier) @function)
 (for_statement variable: (identifier) @variable)
@@ -40,6 +42,7 @@
 (call_expression function: (identifier) @function.call)
 (call_expression function: (member_expression property: (identifier) @function.method.call))
 (member_expression property: (identifier) @property)
+(tuple_index) @number
 (pair key: (identifier) @property)
 (pair key: (string) @property)
 (identifier) @variable
@@ -69,7 +72,7 @@
  (#match? @type.builtin "^(int|float|bool|str)$"))
 
 ((type_identifier) @type.builtin
- (#match? @type.builtin "^(int|float|bool|str|void|vec|option|result)$"))
+ (#match? @type.builtin "^(int|float|bool|str|void|vec|option|result|tuple)$"))
 
 ((call_expression function: (identifier) @function.builtin)
  (#match? @function.builtin "^(print|format|typeof|int|float|str|abs|min|max|floor|ceil|round|sqrt|pow|serialize|serialize_pretty|json_parse)$"))

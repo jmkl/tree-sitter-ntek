@@ -699,3 +699,51 @@ let r: int = (try risky(2))?;
         (identifier)
         (type_identifier)))
     (js_body)))
+
+=========
+tuples
+=========
+
+let t = (1, "a");
+let (a, (b, c)) = t;
+const (d, e): tuple<int, int> = (1, 2);
+print("{}", t.0.1);
+
+---
+
+(source_file
+  (variable_declaration
+    (identifier)
+    (tuple_expression
+      (integer)
+      (string
+        (string_content))))
+  (variable_declaration
+    (tuple_pattern
+      (identifier)
+      (tuple_pattern
+        (identifier)
+        (identifier)))
+    (identifier))
+  (variable_declaration
+    (tuple_pattern
+      (identifier)
+      (identifier))
+    (generic_type
+      (type_identifier)
+      (type_identifier)
+      (type_identifier))
+    (tuple_expression
+      (integer)
+      (integer)))
+  (expression_statement
+    (call_expression
+      (identifier)
+      (arguments
+        (string
+          (string_content))
+        (tuple_access
+          (tuple_access
+            (identifier)
+            (tuple_index))
+          (tuple_index))))))

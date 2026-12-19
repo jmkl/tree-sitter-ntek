@@ -62,12 +62,17 @@ module.exports = grammar({
 
     variable_declaration: $ => seq(
       choice('let', 'const'),
-      field('name', $.identifier),
+      field('name', choice($.identifier, $.tuple_pattern)),
       optional(seq(':', field('type', $._type))),
       '=',
       field('value', $._expression),
       ';',
     ),
+
+    // let (a, b) = pair;   let (a, (b, c)) = pair;
+    tuple_pattern: $ => seq('(', commaSep1($._bind_pattern), ')'),
+
+    _bind_pattern: $ => choice($.identifier, $.tuple_pattern),
 
     // @global NAME[: type] = value; — persistent, mutable, uppercase name
     global_declaration: $ => seq(
@@ -256,6 +261,8 @@ module.exports = grammar({
       $.array_literal,
       $.object_literal,
       $.parenthesized_expression,
+      $.tuple_expression,
+      $.tuple_access,
       $.unary_expression,
       $.binary_expression,
       $.assignment_expression,
@@ -270,6 +277,17 @@ module.exports = grammar({
     ),
 
     parenthesized_expression: $ => seq('(', $._expression, ')'),
+
+    // (a, b, ...) — a tuple literal. `(a)` alone stays parenthesized:
+    // the comma after the first expression is what selects this rule.
+    // A trailing comma is allowed (the runtime parser accepts it too).
+    tuple_expression: $ => seq(
+      '(',
+      $._expression,
+      repeat1(seq(',', $._expression)),
+      optional(','),
+      ')',
+    ),
 
     array_literal: $ => seq('[', optional(commaSep1($._expression)), ']'),
 
@@ -341,6 +359,16 @@ module.exports = grammar({
       '.',
       field('property', $.identifier),
     )),
+
+    // t.0 — positional access on a tuple. The index token swallows the
+    // leading dot so `t.0.1` lexes as two positions instead of the
+    // float `0.1` (the lexer's longest match prefers `.0` over `.`).
+    tuple_access: $ => prec.left(PREC.postfix, seq(
+      field('object', $._expression),
+      field('index', $.tuple_index),
+    )),
+
+    tuple_index: _ => token(seq('.', /[0-9]+/)),
 
     index_expression: $ => prec.left(PREC.postfix, seq(
       field('object', $._expression),
