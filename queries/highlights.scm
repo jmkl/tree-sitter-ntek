@@ -114,7 +114,7 @@
 
 ((call_expression
    function: (member_expression property: (identifier) @function.builtin))
- (#match? @function.builtin "^(len|is_empty|push|pop|insert|remove|reverse|sort|extend|clear|contains|index_of|first|last|get|slice|join|keys|values|has|as_int|as_float|as_str|as_bool|as_vec|is_null|to_upper|to_lower|trim|trim_start|trim_end|starts_with|ends_with|find|replace|split|chars|repeat|to_int|to_float)$"))
+ (#match? @function.builtin "^(len|is_empty|push|pop|insert|remove|reverse|sort|extend|clear|contains|index_of|first|last|get|slice|join|keys|values|has|as_int|as_float|as_str|as_bool|as_vec|is_null|unwrap_or|to_upper|to_lower|trim|trim_start|trim_end|starts_with|ends_with|find|replace|split|chars|repeat|to_int|to_float)$"))
 
 ((pattern (identifier) @constructor)
  (#match? @constructor "^(some|ok|err|none)$"))
