@@ -74,6 +74,16 @@
 (for_statement variable: (identifier) @variable)
 (for_statement value: (identifier) @variable)
 
+; ---- imports ----------------------------------------------------------------
+; Module path segments read as types (like scoped paths below).
+; Selective names by shape: PascalCase = type, snake_case = function.
+; SCREAMING_SNAKE selective names keep the @constant capture above.
+(import_statement path: (identifier) @type)
+((import_statement name: (identifier) @type)
+ (#match? @type "^[A-Z][a-z][A-Za-z0-9_]*$"))
+((import_statement name: (identifier) @function.call)
+ (#match? @function.call "^[a-z_][A-Za-z0-9_]*$"))
+
 ; ---- expressions ------------------------------------------------------------
 (call_expression function: (identifier) @function.call)
 (call_expression function: (member_expression property: (identifier) @function.method.call))

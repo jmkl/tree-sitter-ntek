@@ -452,15 +452,20 @@ import
 
 import another;
 import utils::strings;
+import adjustment::{adjustment, Adj};
 
 ---
 
 (source_file
   (import_statement
-    (identifier))
+    path: (identifier))
   (import_statement
-    (identifier)
-    (identifier)))
+    path: (identifier)
+    path: (identifier))
+  (import_statement
+    path: (identifier)
+    name: (identifier)
+    name: (identifier)))
 
 ==============
 format strings

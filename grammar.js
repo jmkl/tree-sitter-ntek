@@ -146,9 +146,9 @@ module.exports = grammar({
     // import a;   import a::b::c;   import a::{x, y};
     import_statement: $ => seq(
       'import',
-      $.identifier,
-      repeat(seq('::', $.identifier)),
-      optional(seq('::', '{', commaSep1($.identifier), optional(','), '}')),
+      field('path', $.identifier),
+      repeat(seq('::', field('path', $.identifier))),
+      optional(seq('::', '{', commaSep1(field('name', $.identifier)), optional(','), '}')),
       ';',
     ),
 
