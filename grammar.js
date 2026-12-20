@@ -143,8 +143,14 @@ module.exports = grammar({
       '}',
     ),
 
-    // import a;   import a::b::c;
-    import_statement: $ => seq('import', $.identifier, repeat(seq('::', $.identifier)), ';'),
+    // import a;   import a::b::c;   import a::{x, y};
+    import_statement: $ => seq(
+      'import',
+      $.identifier,
+      repeat(seq('::', $.identifier)),
+      optional(seq('::', '{', commaSep1($.identifier), optional(','), '}')),
+      ';',
+    ),
 
     // match value { pattern => body, ... }   (a statement: no trailing `;`)
     match_statement: $ => seq(
@@ -184,11 +190,10 @@ module.exports = grammar({
       seq('(', $.pattern, ')'),
     ),
 
-    // Color::Red
+    // Color::Red   mod::item   mod::Color::Red
     scoped_identifier: $ => seq(
       field('path', $.identifier),
-      '::',
-      field('name', $.identifier),
+      repeat1(seq('::', field('name', $.identifier))),
     ),
 
     return_statement: $ => seq('return', optional($._expression), ';'),
@@ -248,8 +253,11 @@ module.exports = grammar({
       field('return_type', $._type),
     ),
 
-    // int, float, bool, str, void, schema names, ... (highlighted via queries)
-    _type_identifier: $ => alias($.identifier, $.type_identifier),
+    // int, float, bool, str, void, schema names, mod::Point, ... (highlighted via queries)
+    _type_identifier: $ => alias(
+      seq($.identifier, repeat(seq('::', $.identifier))),
+      $.type_identifier,
+    ),
 
     // ---- expressions --------------------------------------------------------
 
