@@ -460,7 +460,9 @@ module.exports = grammar({
     _double_string_content: _ => token.immediate(prec(1, /[^"\\\n]+/)),
     _single_string_content: _ => token.immediate(prec(1, /[^'\\\n]+/)),
 
-    escape_sequence: _ => token.immediate(/\\[ntr0\\"']/),
+    escape_sequence: _ => token.immediate(
+      /\\([ntr0\\"']|e|x[0-9a-fA-F]{2}|u[0-9a-fA-F]{4})/,
+    ),
 
     // `...` : multiline template string, no escapes; `${expr}` interpolates
     // any expression (JS-style), all other braces/dollars are literal text

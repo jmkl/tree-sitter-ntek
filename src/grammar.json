@@ -3010,7 +3010,7 @@
       "type": "IMMEDIATE_TOKEN",
       "content": {
         "type": "PATTERN",
-        "value": "\\\\[ntr0\\\\\"']"
+        "value": "\\\\([ntr0\\\\\"']|e|x[0-9a-fA-F]{2}|u[0-9a-fA-F]{4})"
       }
     },
     "template_string": {

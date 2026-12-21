@@ -798,3 +798,41 @@ let x = 1;
   (variable_declaration
     (identifier)
     (integer)))
+
+================
+string escapes
+================
+
+let a = "\n\t\r\0\\\"\'";
+let b = "\e[31m";
+let c = "\x1b[0m";
+let d = "\u001B[32m";
+
+---
+
+(source_file
+  (variable_declaration
+    (identifier)
+    (string
+      (escape_sequence)
+      (escape_sequence)
+      (escape_sequence)
+      (escape_sequence)
+      (escape_sequence)
+      (escape_sequence)
+      (escape_sequence)))
+  (variable_declaration
+    (identifier)
+    (string
+      (escape_sequence)
+      (string_content)))
+  (variable_declaration
+    (identifier)
+    (string
+      (escape_sequence)
+      (string_content)))
+  (variable_declaration
+    (identifier)
+    (string
+      (escape_sequence)
+      (string_content))))
