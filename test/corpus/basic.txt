@@ -836,3 +836,40 @@ let d = "\u001B[32m";
     (string
       (escape_sequence)
       (string_content))))
+
+=================
+tail expressions
+=================
+
+fn f(): int { 42 }
+fn g(d: bool): bool {
+  if d { true } else { false }
+}
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameter_list)
+    (type_identifier)
+    (block
+      (tail_expression
+        (integer))))
+  (function_declaration
+    (identifier)
+    (parameter_list
+      (parameter
+        (identifier)
+        (type_identifier)))
+    (type_identifier)
+    (block
+      (if_statement
+        (identifier)
+        (block
+          (tail_expression
+            (boolean)))
+        (else_clause
+          (block
+            (tail_expression
+              (boolean))))))))

@@ -231,9 +231,13 @@ module.exports = grammar({
       field('body', $.block),
     ),
 
-    block: $ => prec.dynamic(1, seq('{', repeat($._statement), '}')),
+    block: $ => prec.dynamic(1, seq('{', repeat(choice($._statement, $.tail_expression)), '}')),
 
     expression_statement: $ => seq($._expression, ';'),
+
+    // The last expression of a block, written without `;`: the block's
+    // value (implicit return in a function body).
+    tail_expression: $ => $._expression,
 
     // ---- types --------------------------------------------------------------
 
