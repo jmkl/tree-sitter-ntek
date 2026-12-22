@@ -318,9 +318,12 @@ module.exports = grammar({
 
     object_literal: $ => seq(
       '{',
-      optional(seq(commaSep1($.pair), optional(','))),
+      optional(seq(commaSep1(choice($.pair, $.spread_element)), optional(','))),
       '}',
     ),
+
+    // `..base` in an object literal (struct update); only as the last entry.
+    spread_element: $ => seq('..', $._expression),
 
     // keys are identifiers or JSON-style strings
     pair: $ => seq(

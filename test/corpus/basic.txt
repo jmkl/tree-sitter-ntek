@@ -988,3 +988,32 @@ let y = if a { if b { "x" } else { "y" } } else { "z" };
           (tail_expression
             (string
               (string_content))))))))
+
+=================
+struct update syntax
+=================
+
+let q: Point = { x: 10, ..p };
+let d: json = { a: 1, ..p };
+
+---
+
+(source_file
+  (variable_declaration
+    (identifier)
+    (type_identifier)
+    (object_literal
+      (pair
+        (identifier)
+        (integer))
+      (spread_element
+        (identifier))))
+  (variable_declaration
+    (identifier)
+    (primitive_type)
+    (object_literal
+      (pair
+        (identifier)
+        (integer))
+      (spread_element
+        (identifier)))))
