@@ -8,7 +8,6 @@
 
 const PREC = {
   assign: 1,
-  ternary: 2,
   or: 3,
   and: 4,
   equality: 5,
@@ -31,9 +30,9 @@ module.exports = grammar({
   conflicts: $ => [
     [$.block, $.object_literal],
     [$.match_statement, $.match_expression],
-    [$.unary_expression, $.ternary_expression, $.question_expression],
-    [$.binary_expression, $.ternary_expression, $.question_expression],
-    [$.try_expression, $.ternary_expression, $.question_expression],
+    [$.conditional_expression, $.lambda_expression],
+    // `c ? (x) : (y)` vs call on `c?`: GLR keeps both, the `:` decides.
+    [$.conditional_expression],
   ],
 
   rules: {
@@ -265,7 +264,13 @@ module.exports = grammar({
 
     // ---- expressions --------------------------------------------------------
 
-    _expression: $ => choice(
+    _expression: $ => choice($._expr_no_obj, $.object_literal),
+
+    // Everything an expression can be except an object literal. The
+    // ternary branch uses this: `? {` is always the postfix form (the
+    // `{` then belongs to a loop/match body), exactly like the runtime
+    // parser, which treats `? {` as postfix.
+    _expr_no_obj: $ => choice(
       $.identifier,
       $.integer,
       $.float,
@@ -275,18 +280,16 @@ module.exports = grammar({
       $.scoped_identifier,
       $.match_expression,
       $.array_literal,
-      $.object_literal,
       $.parenthesized_expression,
       $.tuple_expression,
       $.tuple_access,
       $.unary_expression,
       $.binary_expression,
       $.assignment_expression,
-      $.ternary_expression,
+      $.conditional_expression,
       $.call_expression,
       $.member_expression,
       $.index_expression,
-      $.question_expression,
       $.lambda_expression,
       $.decode_expression,
       $.try_expression,
@@ -356,13 +359,20 @@ module.exports = grammar({
       field('right', $._expression),
     )),
 
-    ternary_expression: $ => prec.right(PREC.ternary, seq(
+    // `x?` (postfix propagation) or `c ? a : b` (ternary), one rule: after
+    // `?` the parser keeps reading a branch when one can start there
+    // (`? [`, `? (`, `? 1`, ...), and reduces to the postfix form
+    // otherwise (`? ;`, `? +`, `? {`) - the same rule the runtime parser
+    // applies. The branch cannot start with `{` (see `_expr_no_obj`).
+    conditional_expression: $ => seq(
       field('condition', $._expression),
       '?',
-      field('consequence', $._expression),
-      ':',
-      field('alternative', $._expression),
-    )),
+      optional(seq(
+        field('consequence', $._expr_no_obj),
+        ':',
+        field('alternative', $._expression),
+      )),
+    ),
 
     call_expression: $ => prec.left(PREC.postfix, seq(
       field('function', $._expression),
@@ -392,12 +402,6 @@ module.exports = grammar({
       '[',
       field('index', $._expression),
       ']',
-    )),
-
-    // expr? — unwrap a result/option or propagate (Rust-style `?`)
-    question_expression: $ => prec.left(PREC.postfix, seq(
-      field('operand', $._expression),
-      '?',
     )),
 
     // `try expr` — converts a raised error into err(str)

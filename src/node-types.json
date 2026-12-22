@@ -28,6 +28,10 @@
           "named": true
         },
         {
+          "type": "conditional_expression",
+          "named": true
+        },
+        {
           "type": "decode_expression",
           "named": true
         },
@@ -72,10 +76,6 @@
           "named": true
         },
         {
-          "type": "question_expression",
-          "named": true
-        },
-        {
           "type": "scoped_identifier",
           "named": true
         },
@@ -85,10 +85,6 @@
         },
         {
           "type": "template_string",
-          "named": true
-        },
-        {
-          "type": "ternary_expression",
           "named": true
         },
         {
@@ -139,6 +135,10 @@
           "named": true
         },
         {
+          "type": "conditional_expression",
+          "named": true
+        },
+        {
           "type": "decode_expression",
           "named": true
         },
@@ -183,10 +183,6 @@
           "named": true
         },
         {
-          "type": "question_expression",
-          "named": true
-        },
-        {
           "type": "scoped_identifier",
           "named": true
         },
@@ -196,10 +192,6 @@
         },
         {
           "type": "template_string",
-          "named": true
-        },
-        {
-          "type": "ternary_expression",
           "named": true
         },
         {
@@ -294,6 +286,10 @@
             "named": true
           },
           {
+            "type": "conditional_expression",
+            "named": true
+          },
+          {
             "type": "decode_expression",
             "named": true
           },
@@ -338,10 +334,6 @@
             "named": true
           },
           {
-            "type": "question_expression",
-            "named": true
-          },
-          {
             "type": "scoped_identifier",
             "named": true
           },
@@ -351,10 +343,6 @@
           },
           {
             "type": "template_string",
-            "named": true
-          },
-          {
-            "type": "ternary_expression",
             "named": true
           },
           {
@@ -406,6 +394,10 @@
             "named": true
           },
           {
+            "type": "conditional_expression",
+            "named": true
+          },
+          {
             "type": "decode_expression",
             "named": true
           },
@@ -450,10 +442,6 @@
             "named": true
           },
           {
-            "type": "question_expression",
-            "named": true
-          },
-          {
             "type": "scoped_identifier",
             "named": true
           },
@@ -463,10 +451,6 @@
           },
           {
             "type": "template_string",
-            "named": true
-          },
-          {
-            "type": "ternary_expression",
             "named": true
           },
           {
@@ -570,6 +554,10 @@
             "named": true
           },
           {
+            "type": "conditional_expression",
+            "named": true
+          },
+          {
             "type": "decode_expression",
             "named": true
           },
@@ -614,10 +602,6 @@
             "named": true
           },
           {
-            "type": "question_expression",
-            "named": true
-          },
-          {
             "type": "scoped_identifier",
             "named": true
           },
@@ -627,10 +611,6 @@
           },
           {
             "type": "template_string",
-            "named": true
-          },
-          {
-            "type": "ternary_expression",
             "named": true
           },
           {
@@ -781,6 +761,10 @@
             "named": true
           },
           {
+            "type": "conditional_expression",
+            "named": true
+          },
+          {
             "type": "decode_expression",
             "named": true
           },
@@ -825,7 +809,111 @@
             "named": true
           },
           {
-            "type": "question_expression",
+            "type": "scoped_identifier",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          },
+          {
+            "type": "template_string",
+            "named": true
+          },
+          {
+            "type": "try_expression",
+            "named": true
+          },
+          {
+            "type": "tuple_access",
+            "named": true
+          },
+          {
+            "type": "tuple_expression",
+            "named": true
+          },
+          {
+            "type": "unary_expression",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "conditional_expression",
+    "named": true,
+    "fields": {
+      "alternative": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "array_literal",
+            "named": true
+          },
+          {
+            "type": "assignment_expression",
+            "named": true
+          },
+          {
+            "type": "binary_expression",
+            "named": true
+          },
+          {
+            "type": "boolean",
+            "named": true
+          },
+          {
+            "type": "call_expression",
+            "named": true
+          },
+          {
+            "type": "conditional_expression",
+            "named": true
+          },
+          {
+            "type": "decode_expression",
+            "named": true
+          },
+          {
+            "type": "defer_expression",
+            "named": true
+          },
+          {
+            "type": "float",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "index_expression",
+            "named": true
+          },
+          {
+            "type": "integer",
+            "named": true
+          },
+          {
+            "type": "lambda_expression",
+            "named": true
+          },
+          {
+            "type": "match_expression",
+            "named": true
+          },
+          {
+            "type": "member_expression",
+            "named": true
+          },
+          {
+            "type": "object_literal",
+            "named": true
+          },
+          {
+            "type": "parenthesized_expression",
             "named": true
           },
           {
@@ -841,7 +929,203 @@
             "named": true
           },
           {
-            "type": "ternary_expression",
+            "type": "try_expression",
+            "named": true
+          },
+          {
+            "type": "tuple_access",
+            "named": true
+          },
+          {
+            "type": "tuple_expression",
+            "named": true
+          },
+          {
+            "type": "unary_expression",
+            "named": true
+          }
+        ]
+      },
+      "condition": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "array_literal",
+            "named": true
+          },
+          {
+            "type": "assignment_expression",
+            "named": true
+          },
+          {
+            "type": "binary_expression",
+            "named": true
+          },
+          {
+            "type": "boolean",
+            "named": true
+          },
+          {
+            "type": "call_expression",
+            "named": true
+          },
+          {
+            "type": "conditional_expression",
+            "named": true
+          },
+          {
+            "type": "decode_expression",
+            "named": true
+          },
+          {
+            "type": "defer_expression",
+            "named": true
+          },
+          {
+            "type": "float",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "index_expression",
+            "named": true
+          },
+          {
+            "type": "integer",
+            "named": true
+          },
+          {
+            "type": "lambda_expression",
+            "named": true
+          },
+          {
+            "type": "match_expression",
+            "named": true
+          },
+          {
+            "type": "member_expression",
+            "named": true
+          },
+          {
+            "type": "object_literal",
+            "named": true
+          },
+          {
+            "type": "parenthesized_expression",
+            "named": true
+          },
+          {
+            "type": "scoped_identifier",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          },
+          {
+            "type": "template_string",
+            "named": true
+          },
+          {
+            "type": "try_expression",
+            "named": true
+          },
+          {
+            "type": "tuple_access",
+            "named": true
+          },
+          {
+            "type": "tuple_expression",
+            "named": true
+          },
+          {
+            "type": "unary_expression",
+            "named": true
+          }
+        ]
+      },
+      "consequence": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "array_literal",
+            "named": true
+          },
+          {
+            "type": "assignment_expression",
+            "named": true
+          },
+          {
+            "type": "binary_expression",
+            "named": true
+          },
+          {
+            "type": "boolean",
+            "named": true
+          },
+          {
+            "type": "call_expression",
+            "named": true
+          },
+          {
+            "type": "conditional_expression",
+            "named": true
+          },
+          {
+            "type": "decode_expression",
+            "named": true
+          },
+          {
+            "type": "defer_expression",
+            "named": true
+          },
+          {
+            "type": "float",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "index_expression",
+            "named": true
+          },
+          {
+            "type": "integer",
+            "named": true
+          },
+          {
+            "type": "lambda_expression",
+            "named": true
+          },
+          {
+            "type": "match_expression",
+            "named": true
+          },
+          {
+            "type": "member_expression",
+            "named": true
+          },
+          {
+            "type": "parenthesized_expression",
+            "named": true
+          },
+          {
+            "type": "scoped_identifier",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          },
+          {
+            "type": "template_string",
             "named": true
           },
           {
@@ -898,6 +1182,10 @@
             "named": true
           },
           {
+            "type": "conditional_expression",
+            "named": true
+          },
+          {
             "type": "decode_expression",
             "named": true
           },
@@ -942,10 +1230,6 @@
             "named": true
           },
           {
-            "type": "question_expression",
-            "named": true
-          },
-          {
             "type": "scoped_identifier",
             "named": true
           },
@@ -955,10 +1239,6 @@
           },
           {
             "type": "template_string",
-            "named": true
-          },
-          {
-            "type": "ternary_expression",
             "named": true
           },
           {
@@ -1103,6 +1383,10 @@
           "named": true
         },
         {
+          "type": "conditional_expression",
+          "named": true
+        },
+        {
           "type": "decode_expression",
           "named": true
         },
@@ -1147,10 +1431,6 @@
           "named": true
         },
         {
-          "type": "question_expression",
-          "named": true
-        },
-        {
           "type": "scoped_identifier",
           "named": true
         },
@@ -1160,10 +1440,6 @@
         },
         {
           "type": "template_string",
-          "named": true
-        },
-        {
-          "type": "ternary_expression",
           "named": true
         },
         {
@@ -1262,6 +1538,10 @@
             "named": true
           },
           {
+            "type": "conditional_expression",
+            "named": true
+          },
+          {
             "type": "decode_expression",
             "named": true
           },
@@ -1306,10 +1586,6 @@
             "named": true
           },
           {
-            "type": "question_expression",
-            "named": true
-          },
-          {
             "type": "scoped_identifier",
             "named": true
           },
@@ -1319,10 +1595,6 @@
           },
           {
             "type": "template_string",
-            "named": true
-          },
-          {
-            "type": "ternary_expression",
             "named": true
           },
           {
@@ -1368,6 +1640,10 @@
             "named": true
           },
           {
+            "type": "conditional_expression",
+            "named": true
+          },
+          {
             "type": "decode_expression",
             "named": true
           },
@@ -1412,10 +1688,6 @@
             "named": true
           },
           {
-            "type": "question_expression",
-            "named": true
-          },
-          {
             "type": "scoped_identifier",
             "named": true
           },
@@ -1425,10 +1697,6 @@
           },
           {
             "type": "template_string",
-            "named": true
-          },
-          {
-            "type": "ternary_expression",
             "named": true
           },
           {
@@ -1681,6 +1949,10 @@
             "named": true
           },
           {
+            "type": "conditional_expression",
+            "named": true
+          },
+          {
             "type": "decode_expression",
             "named": true
           },
@@ -1725,10 +1997,6 @@
             "named": true
           },
           {
-            "type": "question_expression",
-            "named": true
-          },
-          {
             "type": "scoped_identifier",
             "named": true
           },
@@ -1738,10 +2006,6 @@
           },
           {
             "type": "template_string",
-            "named": true
-          },
-          {
-            "type": "ternary_expression",
             "named": true
           },
           {
@@ -1803,6 +2067,10 @@
             "named": true
           },
           {
+            "type": "conditional_expression",
+            "named": true
+          },
+          {
             "type": "decode_expression",
             "named": true
           },
@@ -1847,10 +2115,6 @@
             "named": true
           },
           {
-            "type": "question_expression",
-            "named": true
-          },
-          {
             "type": "scoped_identifier",
             "named": true
           },
@@ -1860,10 +2124,6 @@
           },
           {
             "type": "template_string",
-            "named": true
-          },
-          {
-            "type": "ternary_expression",
             "named": true
           },
           {
@@ -1929,6 +2189,10 @@
             "named": true
           },
           {
+            "type": "conditional_expression",
+            "named": true
+          },
+          {
             "type": "decode_expression",
             "named": true
           },
@@ -1973,10 +2237,6 @@
             "named": true
           },
           {
-            "type": "question_expression",
-            "named": true
-          },
-          {
             "type": "scoped_identifier",
             "named": true
           },
@@ -1986,10 +2246,6 @@
           },
           {
             "type": "template_string",
-            "named": true
-          },
-          {
-            "type": "ternary_expression",
             "named": true
           },
           {
@@ -2067,6 +2323,10 @@
             "named": true
           },
           {
+            "type": "conditional_expression",
+            "named": true
+          },
+          {
             "type": "decode_expression",
             "named": true
           },
@@ -2111,10 +2371,6 @@
             "named": true
           },
           {
-            "type": "question_expression",
-            "named": true
-          },
-          {
             "type": "scoped_identifier",
             "named": true
           },
@@ -2124,10 +2380,6 @@
           },
           {
             "type": "template_string",
-            "named": true
-          },
-          {
-            "type": "ternary_expression",
             "named": true
           },
           {
@@ -2173,6 +2425,10 @@
             "named": true
           },
           {
+            "type": "conditional_expression",
+            "named": true
+          },
+          {
             "type": "decode_expression",
             "named": true
           },
@@ -2217,10 +2473,6 @@
             "named": true
           },
           {
-            "type": "question_expression",
-            "named": true
-          },
-          {
             "type": "scoped_identifier",
             "named": true
           },
@@ -2230,10 +2482,6 @@
           },
           {
             "type": "template_string",
-            "named": true
-          },
-          {
-            "type": "ternary_expression",
             "named": true
           },
           {
@@ -2285,6 +2533,10 @@
             "named": true
           },
           {
+            "type": "conditional_expression",
+            "named": true
+          },
+          {
             "type": "decode_expression",
             "named": true
           },
@@ -2329,10 +2581,6 @@
             "named": true
           },
           {
-            "type": "question_expression",
-            "named": true
-          },
-          {
             "type": "scoped_identifier",
             "named": true
           },
@@ -2342,10 +2590,6 @@
           },
           {
             "type": "template_string",
-            "named": true
-          },
-          {
-            "type": "ternary_expression",
             "named": true
           },
           {
@@ -2442,6 +2686,10 @@
             "named": true
           },
           {
+            "type": "conditional_expression",
+            "named": true
+          },
+          {
             "type": "decode_expression",
             "named": true
           },
@@ -2486,10 +2734,6 @@
             "named": true
           },
           {
-            "type": "question_expression",
-            "named": true
-          },
-          {
             "type": "scoped_identifier",
             "named": true
           },
@@ -2499,10 +2743,6 @@
           },
           {
             "type": "template_string",
-            "named": true
-          },
-          {
-            "type": "ternary_expression",
             "named": true
           },
           {
@@ -2606,6 +2846,10 @@
             "named": true
           },
           {
+            "type": "conditional_expression",
+            "named": true
+          },
+          {
             "type": "decode_expression",
             "named": true
           },
@@ -2650,10 +2894,6 @@
             "named": true
           },
           {
-            "type": "question_expression",
-            "named": true
-          },
-          {
             "type": "scoped_identifier",
             "named": true
           },
@@ -2663,10 +2903,6 @@
           },
           {
             "type": "template_string",
-            "named": true
-          },
-          {
-            "type": "ternary_expression",
             "named": true
           },
           {
@@ -2728,6 +2964,10 @@
             "named": true
           },
           {
+            "type": "conditional_expression",
+            "named": true
+          },
+          {
             "type": "decode_expression",
             "named": true
           },
@@ -2772,10 +3012,6 @@
             "named": true
           },
           {
-            "type": "question_expression",
-            "named": true
-          },
-          {
             "type": "scoped_identifier",
             "named": true
           },
@@ -2785,10 +3021,6 @@
           },
           {
             "type": "template_string",
-            "named": true
-          },
-          {
-            "type": "ternary_expression",
             "named": true
           },
           {
@@ -2850,6 +3082,10 @@
             "named": true
           },
           {
+            "type": "conditional_expression",
+            "named": true
+          },
+          {
             "type": "decode_expression",
             "named": true
           },
@@ -2894,10 +3130,6 @@
             "named": true
           },
           {
-            "type": "question_expression",
-            "named": true
-          },
-          {
             "type": "scoped_identifier",
             "named": true
           },
@@ -2907,10 +3139,6 @@
           },
           {
             "type": "template_string",
-            "named": true
-          },
-          {
-            "type": "ternary_expression",
             "named": true
           },
           {
@@ -2972,6 +3200,10 @@
             "named": true
           },
           {
+            "type": "conditional_expression",
+            "named": true
+          },
+          {
             "type": "decode_expression",
             "named": true
           },
@@ -3016,10 +3248,6 @@
             "named": true
           },
           {
-            "type": "question_expression",
-            "named": true
-          },
-          {
             "type": "scoped_identifier",
             "named": true
           },
@@ -3029,10 +3257,6 @@
           },
           {
             "type": "template_string",
-            "named": true
-          },
-          {
-            "type": "ternary_expression",
             "named": true
           },
           {
@@ -3149,6 +3373,10 @@
             "named": true
           },
           {
+            "type": "conditional_expression",
+            "named": true
+          },
+          {
             "type": "decode_expression",
             "named": true
           },
@@ -3193,10 +3421,6 @@
             "named": true
           },
           {
-            "type": "question_expression",
-            "named": true
-          },
-          {
             "type": "scoped_identifier",
             "named": true
           },
@@ -3206,10 +3430,6 @@
           },
           {
             "type": "template_string",
-            "named": true
-          },
-          {
-            "type": "ternary_expression",
             "named": true
           },
           {
@@ -3261,6 +3481,10 @@
             "named": true
           },
           {
+            "type": "conditional_expression",
+            "named": true
+          },
+          {
             "type": "decode_expression",
             "named": true
           },
@@ -3305,10 +3529,6 @@
             "named": true
           },
           {
-            "type": "question_expression",
-            "named": true
-          },
-          {
             "type": "scoped_identifier",
             "named": true
           },
@@ -3318,10 +3538,6 @@
           },
           {
             "type": "template_string",
-            "named": true
-          },
-          {
-            "type": "ternary_expression",
             "named": true
           },
           {
@@ -3420,6 +3636,10 @@
           "named": true
         },
         {
+          "type": "conditional_expression",
+          "named": true
+        },
+        {
           "type": "decode_expression",
           "named": true
         },
@@ -3464,10 +3684,6 @@
           "named": true
         },
         {
-          "type": "question_expression",
-          "named": true
-        },
-        {
           "type": "scoped_identifier",
           "named": true
         },
@@ -3477,10 +3693,6 @@
         },
         {
           "type": "template_string",
-          "named": true
-        },
-        {
-          "type": "ternary_expression",
           "named": true
         },
         {
@@ -3538,118 +3750,6 @@
     }
   },
   {
-    "type": "question_expression",
-    "named": true,
-    "fields": {
-      "operand": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "array_literal",
-            "named": true
-          },
-          {
-            "type": "assignment_expression",
-            "named": true
-          },
-          {
-            "type": "binary_expression",
-            "named": true
-          },
-          {
-            "type": "boolean",
-            "named": true
-          },
-          {
-            "type": "call_expression",
-            "named": true
-          },
-          {
-            "type": "decode_expression",
-            "named": true
-          },
-          {
-            "type": "defer_expression",
-            "named": true
-          },
-          {
-            "type": "float",
-            "named": true
-          },
-          {
-            "type": "identifier",
-            "named": true
-          },
-          {
-            "type": "index_expression",
-            "named": true
-          },
-          {
-            "type": "integer",
-            "named": true
-          },
-          {
-            "type": "lambda_expression",
-            "named": true
-          },
-          {
-            "type": "match_expression",
-            "named": true
-          },
-          {
-            "type": "member_expression",
-            "named": true
-          },
-          {
-            "type": "object_literal",
-            "named": true
-          },
-          {
-            "type": "parenthesized_expression",
-            "named": true
-          },
-          {
-            "type": "question_expression",
-            "named": true
-          },
-          {
-            "type": "scoped_identifier",
-            "named": true
-          },
-          {
-            "type": "string",
-            "named": true
-          },
-          {
-            "type": "template_string",
-            "named": true
-          },
-          {
-            "type": "ternary_expression",
-            "named": true
-          },
-          {
-            "type": "try_expression",
-            "named": true
-          },
-          {
-            "type": "tuple_access",
-            "named": true
-          },
-          {
-            "type": "tuple_expression",
-            "named": true
-          },
-          {
-            "type": "unary_expression",
-            "named": true
-          }
-        ]
-      }
-    }
-  },
-  {
     "type": "return_statement",
     "named": true,
     "fields": {},
@@ -3675,6 +3775,10 @@
         },
         {
           "type": "call_expression",
+          "named": true
+        },
+        {
+          "type": "conditional_expression",
           "named": true
         },
         {
@@ -3722,10 +3826,6 @@
           "named": true
         },
         {
-          "type": "question_expression",
-          "named": true
-        },
-        {
           "type": "scoped_identifier",
           "named": true
         },
@@ -3735,10 +3835,6 @@
         },
         {
           "type": "template_string",
-          "named": true
-        },
-        {
-          "type": "ternary_expression",
           "named": true
         },
         {
@@ -3914,6 +4010,10 @@
           "named": true
         },
         {
+          "type": "conditional_expression",
+          "named": true
+        },
+        {
           "type": "decode_expression",
           "named": true
         },
@@ -3958,10 +4058,6 @@
           "named": true
         },
         {
-          "type": "question_expression",
-          "named": true
-        },
-        {
           "type": "scoped_identifier",
           "named": true
         },
@@ -3971,10 +4067,6 @@
         },
         {
           "type": "template_string",
-          "named": true
-        },
-        {
-          "type": "ternary_expression",
           "named": true
         },
         {
@@ -4016,330 +4108,6 @@
     }
   },
   {
-    "type": "ternary_expression",
-    "named": true,
-    "fields": {
-      "alternative": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "array_literal",
-            "named": true
-          },
-          {
-            "type": "assignment_expression",
-            "named": true
-          },
-          {
-            "type": "binary_expression",
-            "named": true
-          },
-          {
-            "type": "boolean",
-            "named": true
-          },
-          {
-            "type": "call_expression",
-            "named": true
-          },
-          {
-            "type": "decode_expression",
-            "named": true
-          },
-          {
-            "type": "defer_expression",
-            "named": true
-          },
-          {
-            "type": "float",
-            "named": true
-          },
-          {
-            "type": "identifier",
-            "named": true
-          },
-          {
-            "type": "index_expression",
-            "named": true
-          },
-          {
-            "type": "integer",
-            "named": true
-          },
-          {
-            "type": "lambda_expression",
-            "named": true
-          },
-          {
-            "type": "match_expression",
-            "named": true
-          },
-          {
-            "type": "member_expression",
-            "named": true
-          },
-          {
-            "type": "object_literal",
-            "named": true
-          },
-          {
-            "type": "parenthesized_expression",
-            "named": true
-          },
-          {
-            "type": "question_expression",
-            "named": true
-          },
-          {
-            "type": "scoped_identifier",
-            "named": true
-          },
-          {
-            "type": "string",
-            "named": true
-          },
-          {
-            "type": "template_string",
-            "named": true
-          },
-          {
-            "type": "ternary_expression",
-            "named": true
-          },
-          {
-            "type": "try_expression",
-            "named": true
-          },
-          {
-            "type": "tuple_access",
-            "named": true
-          },
-          {
-            "type": "tuple_expression",
-            "named": true
-          },
-          {
-            "type": "unary_expression",
-            "named": true
-          }
-        ]
-      },
-      "condition": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "array_literal",
-            "named": true
-          },
-          {
-            "type": "assignment_expression",
-            "named": true
-          },
-          {
-            "type": "binary_expression",
-            "named": true
-          },
-          {
-            "type": "boolean",
-            "named": true
-          },
-          {
-            "type": "call_expression",
-            "named": true
-          },
-          {
-            "type": "decode_expression",
-            "named": true
-          },
-          {
-            "type": "defer_expression",
-            "named": true
-          },
-          {
-            "type": "float",
-            "named": true
-          },
-          {
-            "type": "identifier",
-            "named": true
-          },
-          {
-            "type": "index_expression",
-            "named": true
-          },
-          {
-            "type": "integer",
-            "named": true
-          },
-          {
-            "type": "lambda_expression",
-            "named": true
-          },
-          {
-            "type": "match_expression",
-            "named": true
-          },
-          {
-            "type": "member_expression",
-            "named": true
-          },
-          {
-            "type": "object_literal",
-            "named": true
-          },
-          {
-            "type": "parenthesized_expression",
-            "named": true
-          },
-          {
-            "type": "question_expression",
-            "named": true
-          },
-          {
-            "type": "scoped_identifier",
-            "named": true
-          },
-          {
-            "type": "string",
-            "named": true
-          },
-          {
-            "type": "template_string",
-            "named": true
-          },
-          {
-            "type": "ternary_expression",
-            "named": true
-          },
-          {
-            "type": "try_expression",
-            "named": true
-          },
-          {
-            "type": "tuple_access",
-            "named": true
-          },
-          {
-            "type": "tuple_expression",
-            "named": true
-          },
-          {
-            "type": "unary_expression",
-            "named": true
-          }
-        ]
-      },
-      "consequence": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "array_literal",
-            "named": true
-          },
-          {
-            "type": "assignment_expression",
-            "named": true
-          },
-          {
-            "type": "binary_expression",
-            "named": true
-          },
-          {
-            "type": "boolean",
-            "named": true
-          },
-          {
-            "type": "call_expression",
-            "named": true
-          },
-          {
-            "type": "decode_expression",
-            "named": true
-          },
-          {
-            "type": "defer_expression",
-            "named": true
-          },
-          {
-            "type": "float",
-            "named": true
-          },
-          {
-            "type": "identifier",
-            "named": true
-          },
-          {
-            "type": "index_expression",
-            "named": true
-          },
-          {
-            "type": "integer",
-            "named": true
-          },
-          {
-            "type": "lambda_expression",
-            "named": true
-          },
-          {
-            "type": "match_expression",
-            "named": true
-          },
-          {
-            "type": "member_expression",
-            "named": true
-          },
-          {
-            "type": "object_literal",
-            "named": true
-          },
-          {
-            "type": "parenthesized_expression",
-            "named": true
-          },
-          {
-            "type": "question_expression",
-            "named": true
-          },
-          {
-            "type": "scoped_identifier",
-            "named": true
-          },
-          {
-            "type": "string",
-            "named": true
-          },
-          {
-            "type": "template_string",
-            "named": true
-          },
-          {
-            "type": "ternary_expression",
-            "named": true
-          },
-          {
-            "type": "try_expression",
-            "named": true
-          },
-          {
-            "type": "tuple_access",
-            "named": true
-          },
-          {
-            "type": "tuple_expression",
-            "named": true
-          },
-          {
-            "type": "unary_expression",
-            "named": true
-          }
-        ]
-      }
-    }
-  },
-  {
     "type": "try_expression",
     "named": true,
     "fields": {
@@ -4368,6 +4136,10 @@
             "named": true
           },
           {
+            "type": "conditional_expression",
+            "named": true
+          },
+          {
             "type": "decode_expression",
             "named": true
           },
@@ -4412,10 +4184,6 @@
             "named": true
           },
           {
-            "type": "question_expression",
-            "named": true
-          },
-          {
             "type": "scoped_identifier",
             "named": true
           },
@@ -4425,10 +4193,6 @@
           },
           {
             "type": "template_string",
-            "named": true
-          },
-          {
-            "type": "ternary_expression",
             "named": true
           },
           {
@@ -4490,6 +4254,10 @@
             "named": true
           },
           {
+            "type": "conditional_expression",
+            "named": true
+          },
+          {
             "type": "decode_expression",
             "named": true
           },
@@ -4534,10 +4302,6 @@
             "named": true
           },
           {
-            "type": "question_expression",
-            "named": true
-          },
-          {
             "type": "scoped_identifier",
             "named": true
           },
@@ -4547,10 +4311,6 @@
           },
           {
             "type": "template_string",
-            "named": true
-          },
-          {
-            "type": "ternary_expression",
             "named": true
           },
           {
@@ -4602,6 +4362,10 @@
           "named": true
         },
         {
+          "type": "conditional_expression",
+          "named": true
+        },
+        {
           "type": "decode_expression",
           "named": true
         },
@@ -4646,10 +4410,6 @@
           "named": true
         },
         {
-          "type": "question_expression",
-          "named": true
-        },
-        {
           "type": "scoped_identifier",
           "named": true
         },
@@ -4659,10 +4419,6 @@
         },
         {
           "type": "template_string",
-          "named": true
-        },
-        {
-          "type": "ternary_expression",
           "named": true
         },
         {
@@ -4747,6 +4503,10 @@
             "named": true
           },
           {
+            "type": "conditional_expression",
+            "named": true
+          },
+          {
             "type": "decode_expression",
             "named": true
           },
@@ -4791,10 +4551,6 @@
             "named": true
           },
           {
-            "type": "question_expression",
-            "named": true
-          },
-          {
             "type": "scoped_identifier",
             "named": true
           },
@@ -4804,10 +4560,6 @@
           },
           {
             "type": "template_string",
-            "named": true
-          },
-          {
-            "type": "ternary_expression",
             "named": true
           },
           {
@@ -4909,6 +4661,10 @@
             "named": true
           },
           {
+            "type": "conditional_expression",
+            "named": true
+          },
+          {
             "type": "decode_expression",
             "named": true
           },
@@ -4953,10 +4709,6 @@
             "named": true
           },
           {
-            "type": "question_expression",
-            "named": true
-          },
-          {
             "type": "scoped_identifier",
             "named": true
           },
@@ -4966,10 +4718,6 @@
           },
           {
             "type": "template_string",
-            "named": true
-          },
-          {
-            "type": "ternary_expression",
             "named": true
           },
           {
@@ -5031,6 +4779,10 @@
             "named": true
           },
           {
+            "type": "conditional_expression",
+            "named": true
+          },
+          {
             "type": "decode_expression",
             "named": true
           },
@@ -5075,10 +4827,6 @@
             "named": true
           },
           {
-            "type": "question_expression",
-            "named": true
-          },
-          {
             "type": "scoped_identifier",
             "named": true
           },
@@ -5088,10 +4836,6 @@
           },
           {
             "type": "template_string",
-            "named": true
-          },
-          {
-            "type": "ternary_expression",
             "named": true
           },
           {

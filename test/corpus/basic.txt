@@ -256,7 +256,7 @@ d.list[0].name = 1;
   (variable_declaration
     (identifier)
     (type_identifier)
-    (ternary_expression
+    (conditional_expression
       (identifier)
       (string
         (string_content))
@@ -612,7 +612,7 @@ let y: int = load("8080")?;
       (variable_declaration
         (identifier)
         (primitive_type)
-        (question_expression
+        (conditional_expression
           (call_expression
             (identifier)
             (arguments
@@ -622,14 +622,14 @@ let y: int = load("8080")?;
   (variable_declaration
     (identifier)
     (type_identifier)
-    (ternary_expression
+    (conditional_expression
       (boolean)
       (integer)
       (integer)))
   (variable_declaration
     (identifier)
     (type_identifier)
-    (question_expression
+    (conditional_expression
       (call_expression
         (identifier)
         (arguments
@@ -660,7 +660,7 @@ let r: int = (try risky(2))?;
   (variable_declaration
     (identifier)
     (type_identifier)
-    (question_expression
+    (conditional_expression
       (parenthesized_expression
         (try_expression
           (call_expression
@@ -873,3 +873,75 @@ fn g(d: bool): bool {
           (block
             (tail_expression
               (boolean))))))))
+
+============================
+ternary vs postfix question
+============================
+
+let a = c ? [1] : [2];
+let b = c ? (x) : (y);
+let d = c
+    ? ["add", key]
+    : ["del", key];
+let e = f()?;
+for x in f()? { print(x); }
+match f()? { _ => {} }
+
+---
+
+(source_file
+  (variable_declaration
+    (identifier)
+    (conditional_expression
+      (identifier)
+      (array_literal
+        (integer))
+      (array_literal
+        (integer))))
+  (variable_declaration
+    (identifier)
+    (conditional_expression
+      (identifier)
+      (parenthesized_expression
+        (identifier))
+      (parenthesized_expression
+        (identifier))))
+  (variable_declaration
+    (identifier)
+    (conditional_expression
+      (identifier)
+      (array_literal
+        (string
+          (string_content))
+        (identifier))
+      (array_literal
+        (string
+          (string_content))
+        (identifier))))
+  (variable_declaration
+    (identifier)
+    (conditional_expression
+      (call_expression
+        (identifier)
+        (arguments))))
+  (for_statement
+    (identifier)
+    (conditional_expression
+      (call_expression
+        (identifier)
+        (arguments)))
+    (block
+      (expression_statement
+        (call_expression
+          (identifier)
+          (arguments
+            (identifier))))))
+  (match_statement
+    (conditional_expression
+      (call_expression
+        (identifier)
+        (arguments)))
+    (match_arm
+      (pattern
+        (identifier))
+      (block))))

@@ -1547,6 +1547,19 @@
       "members": [
         {
           "type": "SYMBOL",
+          "name": "_expr_no_obj"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "object_literal"
+        }
+      ]
+    },
+    "_expr_no_obj": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
           "name": "identifier"
         },
         {
@@ -1583,10 +1596,6 @@
         },
         {
           "type": "SYMBOL",
-          "name": "object_literal"
-        },
-        {
-          "type": "SYMBOL",
           "name": "parenthesized_expression"
         },
         {
@@ -1611,7 +1620,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "ternary_expression"
+          "name": "conditional_expression"
         },
         {
           "type": "SYMBOL",
@@ -1624,10 +1633,6 @@
         {
           "type": "SYMBOL",
           "name": "index_expression"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "question_expression"
         },
         {
           "type": "SYMBOL",
@@ -2387,46 +2392,55 @@
         ]
       }
     },
-    "ternary_expression": {
-      "type": "PREC_RIGHT",
-      "value": 2,
-      "content": {
-        "type": "SEQ",
-        "members": [
-          {
-            "type": "FIELD",
-            "name": "condition",
-            "content": {
-              "type": "SYMBOL",
-              "name": "_expression"
-            }
-          },
-          {
-            "type": "STRING",
-            "value": "?"
-          },
-          {
-            "type": "FIELD",
-            "name": "consequence",
-            "content": {
-              "type": "SYMBOL",
-              "name": "_expression"
-            }
-          },
-          {
-            "type": "STRING",
-            "value": ":"
-          },
-          {
-            "type": "FIELD",
-            "name": "alternative",
-            "content": {
-              "type": "SYMBOL",
-              "name": "_expression"
-            }
+    "conditional_expression": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "FIELD",
+          "name": "condition",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_expression"
           }
-        ]
-      }
+        },
+        {
+          "type": "STRING",
+          "value": "?"
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "FIELD",
+                  "name": "consequence",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "_expr_no_obj"
+                  }
+                },
+                {
+                  "type": "STRING",
+                  "value": ":"
+                },
+                {
+                  "type": "FIELD",
+                  "name": "alternative",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "_expression"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        }
+      ]
     },
     "call_expression": {
       "type": "PREC_LEFT",
@@ -2598,27 +2612,6 @@
           {
             "type": "STRING",
             "value": "]"
-          }
-        ]
-      }
-    },
-    "question_expression": {
-      "type": "PREC_LEFT",
-      "value": 10,
-      "content": {
-        "type": "SEQ",
-        "members": [
-          {
-            "type": "FIELD",
-            "name": "operand",
-            "content": {
-              "type": "SYMBOL",
-              "name": "_expression"
-            }
-          },
-          {
-            "type": "STRING",
-            "value": "?"
           }
         ]
       }
@@ -3173,19 +3166,11 @@
       "match_expression"
     ],
     [
-      "unary_expression",
-      "ternary_expression",
-      "question_expression"
+      "conditional_expression",
+      "lambda_expression"
     ],
     [
-      "binary_expression",
-      "ternary_expression",
-      "question_expression"
-    ],
-    [
-      "try_expression",
-      "ternary_expression",
-      "question_expression"
+      "conditional_expression"
     ]
   ],
   "precedences": [],
