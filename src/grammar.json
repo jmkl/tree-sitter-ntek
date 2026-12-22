@@ -86,8 +86,12 @@
           "name": "continue_statement"
         },
         {
-          "type": "SYMBOL",
-          "name": "if_statement"
+          "type": "PREC",
+          "value": 1,
+          "content": {
+            "type": "SYMBOL",
+            "name": "if_statement"
+          }
         },
         {
           "type": "SYMBOL",
@@ -1649,6 +1653,10 @@
         {
           "type": "SYMBOL",
           "name": "defer_expression"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "if_statement"
         }
       ]
     },

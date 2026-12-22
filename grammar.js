@@ -56,7 +56,10 @@ module.exports = grammar({
       $.return_statement,
       $.break_statement,
       $.continue_statement,
-      $.if_statement,
+      // Higher precedence than the expression reading of `if`, so at
+      // statement start `if .. { }` stays a statement (`if x { } (y);`
+      // is two statements, not a call on the if-expression).
+      prec(1, $.if_statement),
       $.while_statement,
       $.for_statement,
       $.block,
@@ -294,6 +297,8 @@ module.exports = grammar({
       $.decode_expression,
       $.try_expression,
       $.defer_expression,
+      // `if` as an expression: `let x = if c { 1 } else { 2 };`
+      $.if_statement,
     ),
 
     parenthesized_expression: $ => seq('(', $._expression, ')'),

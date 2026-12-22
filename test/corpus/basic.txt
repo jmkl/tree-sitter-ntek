@@ -945,3 +945,46 @@ match f()? { _ => {} }
       (pattern
         (identifier))
       (block))))
+
+================
+if as expression
+================
+
+let x = if c { 1 } else { 2 };
+let y = if a { if b { "x" } else { "y" } } else { "z" };
+
+---
+
+(source_file
+  (variable_declaration
+    (identifier)
+    (if_statement
+      (identifier)
+      (block
+        (tail_expression
+          (integer)))
+      (else_clause
+        (block
+          (tail_expression
+            (integer))))))
+  (variable_declaration
+    (identifier)
+    (if_statement
+      (identifier)
+      (block
+        (if_statement
+          (identifier)
+          (block
+            (tail_expression
+              (string
+                (string_content))))
+          (else_clause
+            (block
+              (tail_expression
+                (string
+                  (string_content)))))))
+      (else_clause
+        (block
+          (tail_expression
+            (string
+              (string_content))))))))

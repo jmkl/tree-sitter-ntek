@@ -5,3 +5,9 @@ build/
 *.dylib
 *.dll
 generate/
+# Compiled parser artifacts (tree-sitter builds these locally)
+*.obj
+*.lib
+*.exp
+*.o
+*.a
