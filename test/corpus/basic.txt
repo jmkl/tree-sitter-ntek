@@ -1017,3 +1017,37 @@ let d: json = { a: 1, ..p };
         (integer))
       (spread_element
         (identifier)))))
+
+=========================
+methods and named arguments
+=========================
+
+fn Point::norm(p: Point): float { return 0.0; }
+let a = area(h: 3, w: 2);
+
+---
+
+(source_file
+  (function_declaration
+    (scoped_identifier
+      (identifier)
+      (identifier))
+    (parameter_list
+      (parameter
+        (identifier)
+        (type_identifier)))
+    (type_identifier)
+    (block
+      (return_statement
+        (float))))
+  (variable_declaration
+    (identifier)
+    (call_expression
+      (identifier)
+      (arguments
+        (named_argument
+          (identifier)
+          (integer))
+        (named_argument
+          (identifier)
+          (integer))))))

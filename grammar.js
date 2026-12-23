@@ -102,9 +102,10 @@ module.exports = grammar({
 
     js_body: $ => repeat1(choice(/[^}]+/, seq('}', choice(/\s/, /[^\s@}]/)))),
 
+    // fn name(..)  or a method  fn Type::name(..)
     function_declaration: $ => seq(
       'fn',
-      field('name', $.identifier),
+      field('name', choice($.identifier, $.scoped_identifier)),
       field('parameters', $.parameter_list),
       optional(seq(':', field('return_type', $._type))),
       field('body', $.block),
@@ -387,7 +388,18 @@ module.exports = grammar({
       field('arguments', $.arguments),
     )),
 
-    arguments: $ => seq('(', optional(commaSep1($._expression)), ')'),
+    arguments: $ => seq(
+      '(',
+      optional(commaSep1(choice($._expression, $.named_argument))),
+      ')',
+    ),
+
+    // `move_to(y: 2, x: 1)`: a labeled call argument.
+    named_argument: $ => seq(
+      field('name', $.identifier),
+      ':',
+      field('value', $._expression),
+    ),
 
     member_expression: $ => prec.left(PREC.postfix, seq(
       field('object', $._expression),
