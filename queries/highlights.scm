@@ -107,7 +107,7 @@
  (#match? @type.builtin "^(int|float|bool|str|void|vec|option|result|tuple)$"))
 
 ((call_expression function: (identifier) @function.builtin)
- (#match? @function.builtin "^(print|format|typeof|int|float|str|abs|min|max|floor|ceil|round|sqrt|pow|serialize|serialize_pretty|json_parse)$"))
+ (#match? @function.builtin "^(print|write|format|typeof|int|float|str|abs|min|max|floor|ceil|round|sqrt|pow|serialize|serialize_pretty|json_parse)$"))
 
 ((identifier) @function.builtin
  (#eq? @function.builtin "typeof"))

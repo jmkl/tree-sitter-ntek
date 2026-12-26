@@ -11,17 +11,17 @@ File extension: `.ntek`. Comments: `// line`, `/* block */`.
 
 ## Contextual words (ordinary identifiers, special in some positions)
 
-| words | where |
-|-------|-------|
-| `some` `ok` `err` `none` | `if let` and `match` patterns |
-| `null` | the json null value (also `none` where an `option<T>` is expected) |
-| `decode` `deserialize` | followed by `<Type>(...)` |
-| `vec` `option` `result` | generic types: `vec<T>`, `option<T>`, `result<T, E>` |
+| words                             | where                                                                               |
+| --------------------------------- | ----------------------------------------------------------------------------------- |
+| `some` `ok` `err` `none`          | `if let` and `match` patterns                                                       |
+| `null`                            | the json null value (also `none` where an `option<T>` is expected)                  |
+| `decode` `deserialize`            | followed by `<Type>(...)`                                                           |
+| `vec` `option` `result`           | generic types: `vec<T>`, `option<T>`, `result<T, E>`                                |
 | `int` `float` `bool` `str` `void` | primitive types; `int` `float` `bool` `str` also work as values: `typeof(x) == int` |
 
 ## Built-in functions
 
-`print` `format` `typeof` `int` `float` `str` `abs` `min` `max` `floor` `ceil` `round` `sqrt` `pow`
+`print` `write` `format` `typeof` `int` `float` `str` `abs` `min` `max` `floor` `ceil` `round` `sqrt` `pow`
 `serialize` `serialize_pretty` `json_parse` `decode<T>` `deserialize<T>`
 
 ## Built-in methods
@@ -32,13 +32,13 @@ File extension: `.ntek`. Comments: `// line`, `/* block */`.
 
 ## Operators
 
-| kind | symbols |
-|------|---------|
-| arithmetic | `+` `-` `*` `/` `%` |
-| comparison | `==` `!=` `<` `>` `<=` `>=` |
-| logical | `&&` `\|\|` `!` |
-| assignment | `=` `+=` `-=` `*=` `/=` |
-| other | `?` `:` (ternary), `..` `..=` (ranges), `.` (member), `::` (enum variant / module path), `=>` (match arm), `\|` (pattern alternatives) |
+| kind       | symbols                                                                                                                                |
+| ---------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| arithmetic | `+` `-` `*` `/` `%`                                                                                                                    |
+| comparison | `==` `!=` `<` `>` `<=` `>=`                                                                                                            |
+| logical    | `&&` `\|\|` `!`                                                                                                                        |
+| assignment | `=` `+=` `-=` `*=` `/=`                                                                                                                |
+| other      | `?` `:` (ternary), `..` `..=` (ranges), `.` (member), `::` (enum variant / module path), `=>` (match arm), `\|` (pattern alternatives) |
 
 ## Punctuation
 
@@ -46,15 +46,15 @@ File extension: `.ntek`. Comments: `// line`, `/* block */`.
 
 ## Literals
 
-| literal | form |
-|---------|------|
-| int | `42`, `1_000` |
-| float | `2.5` |
-| bool | `true` `false` |
-| string | `"text"` or `'text'`, escapes `\n \t \r \0 \\ \" \'` |
+| literal         | form                                                                                                              |
+| --------------- | ----------------------------------------------------------------------------------------------------------------- |
+| int             | `42`, `1_000`                                                                                                     |
+| float           | `2.5`                                                                                                             |
+| bool            | `true` `false`                                                                                                    |
+| string          | `"text"` or `'text'`, escapes `\n \t \r \0 \\ \" \'`                                                              |
 | template string | `` `...${expr}...` `` multi-line, no escapes; `${expr}` interpolates (JS-style), other braces/dollars are literal |
-| array | `[1, 2, 3]` |
-| object | `{ key: value, "quoted key": value }` |
+| array           | `[1, 2, 3]`                                                                                                       |
+| object          | `{ key: value, "quoted key": value }`                                                                             |
 
 ## Identifiers
 
@@ -62,24 +62,24 @@ File extension: `.ntek`. Comments: `// line`, `/* block */`.
 
 ## Suggested highlight groups
 
-| ntek | capture |
-|------|---------|
-| `let const in` | `@keyword` |
-| `fn` | `@keyword.function` |
-| `return` | `@keyword.return` |
-| `if else` | `@keyword.conditional` |
-| `for while` | `@keyword.repeat` |
-| `true false` | `@boolean` |
-| `null` | `@constant.builtin` |
-| type names | `@type` / `@type.builtin` |
-| `some ok err none` in patterns | `@constructor` |
-| function names | `@function` / `@function.call` / `@function.builtin` |
-| methods | `@function.method.call` / `@function.builtin` |
-| object keys, fields | `@property` |
-| parameters | `@variable.parameter` |
-| numbers | `@number` / `@number.float` |
-| strings | `@string` |
-| escapes (in `""`/`''` strings) | `@string.escape` |
-| operators | `@operator` |
-| brackets / delimiters | `@punctuation.bracket` / `@punctuation.delimiter` |
-| comments | `@comment` |
+| ntek                           | capture                                              |
+| ------------------------------ | ---------------------------------------------------- |
+| `let const in`                 | `@keyword`                                           |
+| `fn`                           | `@keyword.function`                                  |
+| `return`                       | `@keyword.return`                                    |
+| `if else`                      | `@keyword.conditional`                               |
+| `for while`                    | `@keyword.repeat`                                    |
+| `true false`                   | `@boolean`                                           |
+| `null`                         | `@constant.builtin`                                  |
+| type names                     | `@type` / `@type.builtin`                            |
+| `some ok err none` in patterns | `@constructor`                                       |
+| function names                 | `@function` / `@function.call` / `@function.builtin` |
+| methods                        | `@function.method.call` / `@function.builtin`        |
+| object keys, fields            | `@property`                                          |
+| parameters                     | `@variable.parameter`                                |
+| numbers                        | `@number` / `@number.float`                          |
+| strings                        | `@string`                                            |
+| escapes (in `""`/`''` strings) | `@string.escape`                                     |
+| operators                      | `@operator`                                          |
+| brackets / delimiters          | `@punctuation.bracket` / `@punctuation.delimiter`    |
+| comments                       | `@comment`                                           |
